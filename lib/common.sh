@@ -80,10 +80,11 @@ run_script() {
 show_menu() {
     local title=$1 flags=-O
     shift
+    # The -- is for a first item that is disabled, which starts with a hyphen.
     # A menu that isn't opened directly by a mouse binding ignores the mouse without
     # -M, which tmux before 3.5 doesn't have
     tmux list-commands display-menu | grep -q '\[-[A-Z]*M' && flags=-OM
-    tmux display-menu "$flags" -c "$CLIENT" -x "${MENU_X:-C}" -y S -T "#[align=centre] $title " "$@"
+    tmux display-menu "$flags" -c "$CLIENT" -x "${MENU_X:-C}" -y S -T "${title:+#[align=centre] $title }" -- "$@"
 }
 
 # ---- Loading gadgets ----------------------------------------------------------
@@ -122,21 +123,33 @@ load_gadget() {
     return 0
 }
 
-# Sets GADGETS to the names of all gadgets in the configured order, and ENABLED to
-# a 1 or 0 for each. The config has a gadget per line, commented out if it's
-# disabled. Gadgets it doesn't mention go last and are off.
+# Sets three arrays with everything on the status bar, in the configured order:
+#   GADGETS   names of gadgets, and folders as "[Name" or just "["
+#   ENABLED   1 or 0
+#   INSIDE    1 for gadgets in the folder that comes before them, otherwise 0
+#
+# The config has a gadget per line, commented out if it's disabled. The ones between
+# [Name] and [/] are in a folder. Gadgets it doesn't mention go last and are off.
 load_gadgets() {
-    local line name path config="$CONFIG_DIR/gadgets.conf" seen=" "
-    GADGETS=() ENABLED=()
+    local line name path inside=0 config="$CONFIG_DIR/gadgets.conf" seen=" "
+    local gadget_line='^[[:space:]]*(#?)[[:space:]]*([a-z0-9-]+)[[:space:]]*$'
+    local folder_line='^[[:space:]]*(#?)[[:space:]]*\[(.*)\][[:space:]]*$'
+    GADGETS=() ENABLED=() INSIDE=()
     [ -r "$config" ] || config="$ROOT/gadgets/default.conf"
     while IFS= read -r line || [ -n "$line" ]; do
-        [[ "$line" =~ ^[[:space:]]*(#?)[[:space:]]*([a-z0-9-]+)[[:space:]]*$ ]] || continue
-        name=${BASH_REMATCH[2]} line=${BASH_REMATCH[1]}
-        case "$seen" in *" $name "*) continue ;; esac
-        find_gadget "$name" || continue
-        seen+="$name "
-        GADGETS+=("$name")
-        [ -z "$line" ] && ENABLED+=(1) || ENABLED+=(0)
+        if [[ "$line" =~ $folder_line ]]; then
+            name=${BASH_REMATCH[2]} line=${BASH_REMATCH[1]}
+            inside=0
+            [ "$name" = / ] && continue
+            add_item "[$name" "$line" 0
+            inside=1
+        elif [[ "$line" =~ $gadget_line ]]; then
+            name=${BASH_REMATCH[2]} line=${BASH_REMATCH[1]}
+            case "$seen" in *" $name "*) continue ;; esac
+            find_gadget "$name" || continue
+            seen+="$name "
+            add_item "$name" "$line" "$inside"
+        fi
     done < "$config"
     for path in "$CONFIG_DIR"/gadgets/*/gadget.sh "$ROOT"/gadgets/*/gadget.sh; do
         [ -f "$path" ] || continue
@@ -144,7 +157,20 @@ load_gadgets() {
         case "$seen" in *" $name "*) continue ;; esac
         find_gadget "$name" || continue
         seen+="$name "
-        GADGETS+=("$name")
-        ENABLED+=(0)
+        add_item "$name" "#" 0
     done
+}
+
+# add_item <name> <"#" if it's off> <inside>, for load_gadgets
+add_item() {
+    GADGETS+=("$1")
+    [ -z "$2" ] && ENABLED+=(1) || ENABLED+=(0)
+    INSIDE+=("$3")
+}
+
+# What a gadget prints, without the colours
+strip_styles() {
+    local text=$1
+    case "$text" in *'#{'*) text=$(tmux display-message -p "$text") ;; esac
+    printf '%s\n' "$text" | sed 's/#\[[^]]*\]//g'
 }

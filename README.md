@@ -19,6 +19,9 @@ WLAN: ON | BT: ON | BAT: 81% - 5h 5m | CPU: 4% | RAM: 21% | TEMP: 41°C | DSK: 6
 | `disk` | Space used on `/` | History graph, free space per filesystem |
 | `clock` | The time | Calendar with ISO week numbers |
 
+At first only `cpu`, `mem` and `clock` are on. Turn on the others in the
+[settings](#settings).
+
 A gadget hides itself when it has nothing to show, like the battery on a
 desktop.
 
@@ -98,6 +101,34 @@ yourself:
 - `gadgets.conf` has a gadget per line from left to right, with a `#` in front of
   the disabled ones.
 - `settings.conf` has the settings that aren't the default, like `cpu.warn=60`.
+
+### Folders
+
+Gadgets can be grouped in folders. A folder takes up little room on the status bar,
+and clicking it lists the gadgets inside with what they show. Choose one to open its
+menu.
+
+In the settings, `n` puts the selected gadget in a new folder and asks for a name.
+Leave the name empty for a folder that only shows as `[…]`. Move other gadgets in and
+out with `J` and `K`, rename the folder in its settings, and remove it with `x`, which
+keeps the gadgets.
+
+In `~/.config/tmux-gadgets/gadgets.conf` that looks like this:
+
+```
+[System]
+  cpu
+  mem
+[/]
+[]
+  wlan
+  bluetooth
+[/]
+clock
+```
+
+A folder hides itself while nothing in it has something to show. Folders can't be
+inside other folders.
 
 ## Options
 

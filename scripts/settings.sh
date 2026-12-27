@@ -19,15 +19,30 @@ focus=""
 # What's being typed, while editing is 1
 editing=0
 input=""
+# 1 while giving a new folder its name, which goes back to the list afterwards
+naming=0
 message=""
 
 # ---- Data ---------------------------------------------------------------------
+
+is_folder() {
+    [[ "$1" = '['* ]]
+}
+
+folder_label() {
+    local name=${1#[}
+    echo "[${name:-…}]"
+}
 
 load_names() {
     local gadget
     load_gadgets
     names=()
     for gadget in "${GADGETS[@]}"; do
+        if is_folder "$gadget"; then
+            names+=("$(folder_label "$gadget")")
+            continue
+        fi
         names+=("$(load_gadget "$gadget"; echo "${NAME:-$gadget}")")
     done
 }
@@ -37,6 +52,13 @@ load_names() {
 load_details() {
     local line key label kind default
     setting_keys=() setting_labels=() setting_kinds=() setting_defaults=() setting_values=()
+    if is_folder "${GADGETS[$selected]}"; then
+        about="Groups gadgets. Clicking it on the status bar lists the ones inside."
+        menu="" needs=""
+        setting_keys=(name) setting_labels=("Name (can be empty)") setting_kinds=(text)
+        setting_defaults=("") setting_values=("${GADGETS[$selected]#[}")
+        return
+    fi
     {
         IFS= read -r about
         IFS= read -r menu
@@ -67,15 +89,24 @@ refresh_status() {
 }
 
 save_gadgets() {
-    local i
+    local i line in_folder=0
     mkdir -p "$CONFIG_DIR" || return
     {
-        echo "# tmux-gadgets, from left to right. Disabled gadgets are commented out."
-        echo "# Rewritten by the settings gadget."
+        echo "# tmux-gadgets, from left to right. Disabled gadgets are commented out, and the"
+        echo "# ones between [Name] and [/] are in a folder. Rewritten by the settings gadget."
         echo
         for ((i = 0; i < ${#GADGETS[@]}; i++)); do
-            [ "${ENABLED[$i]}" = 1 ] && echo "${GADGETS[$i]}" || echo "# ${GADGETS[$i]}"
+            line=${GADGETS[$i]}
+            if [ "$in_folder" = 1 ] && [ "${INSIDE[$i]}" = 0 ]; then
+                echo "[/]"
+                in_folder=0
+            fi
+            is_folder "$line" && line+="]" in_folder=1
+            [ "${ENABLED[$i]}" = 1 ] || line="# $line"
+            [ "${INSIDE[$i]}" = 1 ] && line="  $line"
+            echo "$line"
         done
+        [ "$in_folder" = 1 ] && echo "[/]"
     } > "$CONFIG_DIR/gadgets.conf"
     refresh_status
 }
@@ -83,6 +114,10 @@ save_gadgets() {
 # save_setting <value>: for the setting that has the focus. Defaults aren't
 # written, so that they follow the gadget if it changes them.
 save_setting() {
+    if is_folder "${GADGETS[$selected]}"; then
+        rename_folder "$1"
+        return
+    fi
     local file="$CONFIG_DIR/settings.conf" key="${GADGETS[$selected]}.${setting_keys[$focus]}" other=""
     mkdir -p "$CONFIG_DIR" || return
     [ -f "$file" ] && other=$(grep -v "^${key/./\\.}=" "$file")
@@ -110,6 +145,13 @@ draw_details() {
     while read -r name _ text; do
         [ "$name" = "$gadget" ] && now=$text
     done 2>/dev/null < "$STATE_DIR/visible"
+    while read -r _ name text; do
+        [ "$name" = "$gadget" ] && now=$(strip_styles "$text")
+    done 2>/dev/null < "$STATE_DIR/foldered"
+    if is_folder "$gadget"; then
+        now=${names[$selected]}
+        [ "$(folder_end "$selected")" -eq "$selected" ] && now="Nothing, because it's empty"
+    fi
 
     add_details "$BOLD" "${names[$selected]}"
     details+=("")
@@ -144,7 +186,7 @@ draw_details() {
 }
 
 draw() {
-    local rows=$((ROWS - FIRST_ROW + 1)) i g box style more="" width details=()
+    local rows=$((ROWS - FIRST_ROW + 1)) i g box style indent label more="" width details=()
     [ "$rows" -lt 1 ] && rows=1
     [ "$selected" -lt "$top" ] && top=$selected
     [ "$selected" -ge $((top + rows)) ] && top=$((selected - rows + 1))
@@ -166,7 +208,12 @@ draw() {
             if [ "$g" -eq "$selected" ]; then
                 [ -z "$focus" ] && style=$REV || style=$BOLD
             fi
-            printf '  %s %s %-*s%s' "$style" "$box" $((LIST_WIDTH - 5)) "${names[$g]:0:$((LIST_WIDTH - 6))}" "$RESET"
+            indent=""
+            [ "${INSIDE[$g]}" = 1 ] && indent="   "
+            label=${names[$g]:0:$((LIST_WIDTH - 6 - ${#indent}))}
+            # printf counts bytes, so pad by hand
+            printf '  %s%s %s %s%*s%s' "$indent" "$style" "$box" "$label" \
+                $((LIST_WIDTH - 5 - ${#indent} - ${#label})) "" "$RESET"
         else
             printf '  %*s' "$LIST_WIDTH" ""
         fi
@@ -181,8 +228,10 @@ set_footer() {
     elif [ -n "$focus" ]; then
         FOOTER="↑↓ select   enter change   r default   ← back   q close"
     else
-        FOOTER="↑↓ select   space on/off   shift+↑↓ or J K move   "
+        FOOTER="↑↓ select   space on/off   J K move   "
         [ "${#setting_keys[@]}" -gt 0 ] && FOOTER+="→ settings   "
+        FOOTER+="n new folder   "
+        is_folder "${GADGETS[$selected]}" && FOOTER+="x remove folder   "
         FOOTER+="r reset   q close"
     fi
 }
@@ -200,20 +249,132 @@ toggle() {
     save_gadgets
 }
 
-# Swaps the selected gadget with the one before (-1) or after (1) it
+# arrange <index>...: puts everything in this order. Indexes that are left out are
+# removed.
+arrange() {
+    local i gadgets=() enabled=() inside=() labels=()
+    for i in "$@"; do
+        gadgets+=("${GADGETS[$i]}")
+        enabled+=("${ENABLED[$i]}")
+        inside+=("${INSIDE[$i]}")
+        labels+=("${names[$i]}")
+    done
+    GADGETS=("${gadgets[@]}") ENABLED=("${enabled[@]}") INSIDE=("${inside[@]}") names=("${labels[@]}")
+}
+
+# span <from> <to>: the numbers in between, including both
+span() {
+    local i
+    for ((i = $1; i <= $2; i++)); do echo "$i"; done
+}
+
+# folder_end <index>: the last gadget in a folder, or the index itself for a gadget
+# or an empty folder
+folder_end() {
+    local end=$1
+    if is_folder "${GADGETS[$1]}"; then
+        while [ "${INSIDE[$((end + 1))]:-0}" = 1 ]; do end=$((end + 1)); done
+    fi
+    echo "$end"
+}
+
+# Swaps two neighbours, each from their first to their last index. Indexes are
+# numbers, so splitting them into words is what's wanted.
+swap() {
+    # shellcheck disable=SC2046
+    arrange $(span 0 $(($1 - 1))) $(span "$3" "$4") $(span "$1" "$2") $(span $(($4 + 1)) $((${#GADGETS[@]} - 1)))
+}
+
+# Moves the selection up (-1) or down (1). Gadgets go in and out of folders on the
+# way, and folders move with everything in them.
 move() {
-    local to=$((selected + $1)) gadget enabled name
-    [ "$to" -ge 0 ] && [ "$to" -lt "${#GADGETS[@]}" ] || return
-    gadget=${GADGETS[$to]} enabled=${ENABLED[$to]} name=${names[$to]}
-    GADGETS[to]=${GADGETS[$selected]} ENABLED[to]=${ENABLED[$selected]} names[to]=${names[$selected]}
-    GADGETS[selected]=$gadget ENABLED[selected]=$enabled names[selected]=$name
-    selected=$to
+    local i=$selected last=$((${#GADGETS[@]} - 1)) end other
+    end=$(folder_end "$i")
+    if [ "$1" -lt 0 ]; then
+        [ "$i" -gt 0 ] || return
+        other=$((i - 1))
+        if is_folder "${GADGETS[$i]}"; then
+            # Over a whole folder
+            while [ "${INSIDE[$other]}" = 1 ]; do other=$((other - 1)); done
+            swap "$other" $((i - 1)) "$i" "$end"
+            selected=$other
+        elif [ "${INSIDE[$i]}" = 0 ] && { [ "${INSIDE[$other]}" = 1 ] || is_folder "${GADGETS[$other]}"; }; then
+            # Into the end of the folder above
+            INSIDE[i]=1
+        else
+            # Out of the folder if that's what is above
+            is_folder "${GADGETS[$other]}" && INSIDE[i]=0
+            swap "$other" "$other" "$i" "$i"
+            selected=$other
+        fi
+    else
+        other=$((end + 1))
+        if [ "${INSIDE[$i]}" = 1 ] && [ "${INSIDE[$other]:-0}" = 0 ]; then
+            # Out of the end of its folder
+            INSIDE[i]=0
+        elif [ "$other" -gt "$last" ]; then
+            return
+        elif is_folder "${GADGETS[$i]}"; then
+            last=$(folder_end "$other")
+            swap "$i" "$end" "$other" "$last"
+            selected=$((i + last - end))
+        else
+            # Into the start of the folder if that's what is below
+            is_folder "${GADGETS[$other]}" && INSIDE[i]=1
+            swap "$i" "$i" "$other" "$other"
+            selected=$other
+        fi
+    fi
+    save_gadgets
+}
+
+# Makes a folder with the selected gadget in it, or an empty one if that already is
+# in a folder or is one, and asks for the name
+new_folder() {
+    local at=$selected new=${#GADGETS[@]}
+    if is_folder "${GADGETS[$at]}" || [ "${INSIDE[$at]}" = 1 ]; then
+        while [ "${INSIDE[$((at + 1))]:-0}" = 1 ]; do at=$((at + 1)); done
+        at=$((at + 1))
+    else
+        INSIDE[at]=1
+    fi
+    GADGETS+=("[") ENABLED+=(1) INSIDE+=(0) names+=("[…]")
+    # shellcheck disable=SC2046
+    arrange $(span 0 $((at - 1))) "$new" $(span "$at" $((new - 1)))
+    select_gadget "$at"
+    save_gadgets
+    focus_setting 0
+    change_setting
+    naming=1
+}
+
+# Leaves the gadgets that are in it
+remove_folder() {
+    local i end
+    is_folder "${GADGETS[$selected]}" || return
+    end=$(folder_end "$selected")
+    for ((i = selected + 1; i <= end; i++)); do INSIDE[i]=0; done
+    # shellcheck disable=SC2046
+    arrange $(span 0 $((selected - 1))) $(span $((selected + 1)) $((${#GADGETS[@]} - 1)))
+    [ "$selected" -ge "${#GADGETS[@]}" ] && selected=$((${#GADGETS[@]} - 1))
+    select_gadget "$selected"
+    save_gadgets
+}
+
+rename_folder() {
+    # A folder called / would be the end of one in the config
+    local name=$1
+    [ "$name" = / ] && name=""
+    GADGETS[selected]="[$name"
+    names[selected]=$(folder_label "[$name")
+    load_details
     save_gadgets
 }
 
 reset_gadgets() {
     rm -f "$CONFIG_DIR/gadgets.conf"
     load_names
+    [ "$selected" -ge "${#GADGETS[@]}" ] && selected=0
     select_gadget "$selected"
     refresh_status
 }
@@ -245,14 +406,15 @@ edit_key() {
                 message="This has to be a whole number"
                 return
             fi
-            save_setting "$input"
             editing=0 GRAB_KEYS=0
+            save_setting "$input"
             ;;
         Escape) editing=0 GRAB_KEYS=0 ;;
         BSpace) input=${input%?} ;;
         Space) input+=" " ;;
         ?) input+=$1 ;;
     esac
+    [ "$editing" = 0 ] && [ "$naming" = 1 ] && naming=0 focus=""
 }
 
 on_key() {
@@ -277,6 +439,8 @@ on_key() {
             S-Down|J) move 1 ;;
             Enter|Space) toggle ;;
             Right|l|Tab) focus_setting 0 ;;
+            n) new_folder ;;
+            x) remove_folder ;;
             r) reset_gadgets ;;
         esac
     fi
@@ -290,8 +454,8 @@ on_click() {
         row=$(($2 - FIRST_ROW + top))
         [ "$2" -ge "$FIRST_ROW" ] && [ "$row" -lt "${#GADGETS[@]}" ] || return
         select_gadget "$row"
-        # On the box
-        [ "$1" -le 7 ] && toggle
+        # On the box, which is further in for gadgets in a folder
+        [ "$1" -le $((INSIDE[row] == 1 ? 10 : 7)) ] && toggle
     elif [ "${#setting_keys[@]}" -gt 0 ]; then
         focus_setting $(($2 - settings_row)) && change_setting
     fi

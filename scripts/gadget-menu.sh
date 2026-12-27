@@ -4,7 +4,7 @@
 # gadget-select.sh:
 #   gadget-menu.sh <gadget> <client> [column]
 # Without a column, or with -, the menu is centred. Anything that isn't a gadget
-# only closes the menu that is open, if any.
+# only closes the menu that is open, if any. Folders are called folder:<number>.
 #
 # Gadgets use this to open another of their scripts, see open_script:
 #   gadget-menu.sh <gadget>:<script> <client> <column> <width>x<height> [argument...]
@@ -61,12 +61,38 @@ open_settings() {
     fi
 }
 
+# A tmux menu of the gadgets in a folder, which opens the menu of the chosen one
+open_folder() {
+    local folder name text key count=0 title="" i number=0 action
+    local -a items=()
+    load_gadgets
+    for ((i = 0; i < ${#GADGETS[@]}; i++)); do
+        [[ "${GADGETS[$i]}" = '['* ]] || continue
+        number=$((number + 1))
+        [ "folder:$number" = "$target" ] && title=$(plain "${GADGETS[$i]#[}")
+    done
+    while read -r folder name text; do
+        [ "$folder" = "$target" ] || continue
+        count=$((count + 1))
+        key=""
+        [ "$count" -le 9 ] && key=$count
+        action="run-shell -b \"'$ROOT/scripts/gadget-menu.sh' $name $client ${x:--}\""
+        # The space is there because tmux disables items that start with a hyphen
+        items+=(" $text " "$key" "$action")
+    done 2>/dev/null < "$STATE_DIR/foldered"
+    [ "$count" -eq 0 ] && return
+    CLIENT=$client MENU_X=$x
+    show_menu "$title" "${items[@]}"
+}
+
 closed=$(close_open_menu)
 # Clicking the same gadget again closes its menu
 [ "$closed" = "$target" ] && exit 0
 
 if [ "$target" = settings ]; then
     open_settings
+elif [[ "$target" = folder:* ]]; then
+    open_folder
 elif [[ "$target" = *:* ]]; then
     popup "${size%x*}" "${size#*x}" "'$ROOT/scripts/run.sh' ${target%%:*} ${target#*:} ${*:5}"
 elif load_gadget "$target"; then
