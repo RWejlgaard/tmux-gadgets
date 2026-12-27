@@ -1,0 +1,164 @@
+#!/usr/bin/env bash
+
+# Helps with making gadgets:
+#   ./dev new <name>       start a gadget from the template
+#   ./dev status <name>    print what it shows on the status bar
+#   ./dev menu <name>      run its menu in this terminal
+#   ./dev check [name...]  look for mistakes, in everything by default
+#   ./dev syntax           only check the syntax, with the bash that runs this
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$ROOT/lib/common.sh"
+. "$ROOT/lib/ui.sh"
+# Don't mix tries into the real history
+export NO_RECORD=1
+
+usage() {
+    sed -n '3,8s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"
+    exit 1
+}
+
+valid_name() {
+    [[ "$1" =~ ^[a-z][a-z0-9-]*$ ]] || { echo "a name can only have a-z, 0-9 and -"; return 1; }
+    # tmux allows 15 bytes for the name of a clickable range
+    [ "${#1}" -le 15 ] || { echo "a name can have at most 15 characters"; return 1; }
+    case "$1" in
+        settings|close|window|session|pane|left|right|control) echo "'$1' has a meaning to the plugin or tmux"; return 1 ;;
+    esac
+}
+
+new_gadget() {
+    local dir="$ROOT/gadgets/$1" problem file
+    problem=$(valid_name "$1") || { echo "Can't use that: $problem" >&2; exit 1; }
+    [ -e "$dir" ] && { echo "gadgets/$1 already exists" >&2; exit 1; }
+    mkdir "$dir" || exit 1
+    for file in "$ROOT"/template/*.sh; do
+        sed "s/@NAME@/$1/" "$file" > "$dir/${file##*/}"
+    done
+    echo "Made gadgets/$1. Next:"
+    echo "  ./dev status $1    see what it shows"
+    echo "  ./dev menu $1      try its menu"
+    echo "  prefix + g, End, Enter   turn it on in the settings"
+}
+
+# Prints an error for each script that bash can't parse
+check_syntax() {
+    local file failed=0
+    for file in "$@"; do
+        "$BASH" -n "$file" || failed=1
+    done
+    return "$failed"
+}
+
+# Prints a line for each mistake
+check_gadget() {
+    local entry key label kind default errors file
+    valid_name "$1"
+    if ! find_gadget "$1"; then
+        echo "there is no gadget.sh"
+        return
+    fi
+    for file in "$GADGET_DIR"/*.sh; do
+        # The plugin loads these, they don't run by themselves
+        [ -x "$file" ] && echo "${file##*/} shouldn't be executable"
+        [ "$(head -c 2 "$file")" = '#!' ] && echo "${file##*/} shouldn't have a #! line"
+    done
+    [ -f "$GADGET_DIR/menu.sh" ] && [ -f "$GADGET_DIR/open.sh" ] &&
+        echo "it has both a menu.sh and an open.sh, which goes first"
+    errors=$(check_syntax "$GADGET_DIR"/*.sh 2>&1) || { echo "$errors"; return; }
+    if [ "$GADGET_DIR" = "$ROOT/gadgets/$1" ]; then
+        grep -q "^| \`$1\` |" "$ROOT/README.md" || echo "it isn't in the table in README.md"
+    fi
+    unset -f gadget_status
+    errors=$( (load_gadget "$1") 2>&1) || { echo "gadget.sh doesn't load: $errors"; return; }
+    load_gadget "$1"
+    # load_gadget falls back to the name of the folder
+    grep -q '^NAME=.' "$GADGET_DIR/gadget.sh" || echo "NAME is missing"
+    [ -n "$ABOUT" ] || echo "ABOUT is missing"
+    [[ "$MENU_SIZE" =~ ^[0-9]+x[0-9]+$ ]] || echo "MENU_SIZE isn't <width>x<height>"
+    if [ -f "$GADGET_DIR/menu.sh" ] || [ -f "$GADGET_DIR/open.sh" ]; then
+        [ -n "$MENU" ] || echo "MENU doesn't say what the menu is for"
+    elif [ -n "$MENU" ]; then
+        echo "MENU is set, but there is no menu.sh or open.sh"
+    fi
+    for entry in ${SETTINGS[@]+"${SETTINGS[@]}"}; do
+        IFS='|' read -r key label kind default <<< "$entry"
+        [[ "$key" =~ ^[a-z0-9_]+$ ]] || echo "setting '$key': a key can only have a-z, 0-9 and _"
+        [ -n "$label" ] || echo "setting '$key' has no label"
+        case "$kind" in
+            text) ;;
+            number) [[ "$default" =~ ^[0-9]+$ ]] || echo "setting '$key': the default isn't a whole number" ;;
+            *,*) case ",$kind," in *",$default,"*) ;; *) echo "setting '$key': the default isn't one of the choices" ;; esac ;;
+            *) echo "setting '$key': the kind has to be number, text or choices like on,off" ;;
+        esac
+    done
+    if declare -f gadget_status >/dev/null; then
+        errors=$(gadget_status 2>&1 >/dev/null)
+        [ -z "$errors" ] || echo "gadget_status prints errors: $errors"
+        [ "$(gadget_status 2>/dev/null | wc -l)" -le 1 ] || echo "gadget_status prints more than one line"
+    else
+        echo "there is no gadget_status function"
+    fi
+}
+
+# check_gadgets <name>...
+check_gadgets() {
+    local name problems failed=0
+    for name in "$@"; do
+        problems=$(check_gadget "$name")
+        if [ -n "$problems" ]; then
+            failed=1
+            printf '%s\n' "$problems" | sed "s|^|$name: |"
+        else
+            echo "$name: ok"
+        fi
+    done
+    return "$failed"
+}
+
+# Gadgets in default.conf that don't exist
+check_defaults() {
+    local line failed=0
+    while IFS= read -r line; do
+        case "$line" in ''|'#'*) continue ;; esac
+        [ -f "$ROOT/gadgets/$line/gadget.sh" ] && continue
+        echo "default.conf: there is no gadget '$line'"
+        failed=1
+    done < "$ROOT/gadgets/default.conf"
+    return "$failed"
+}
+
+check_all() {
+    local path names=() failed=0
+    # Not the private gadgets and settings of whoever runs this
+    CONFIG_DIR="$ROOT/none"
+    check_syntax "${SHARED[@]}" || failed=1
+    for path in "$ROOT"/gadgets/*/; do
+        path=${path%/}
+        names+=("${path##*/}")
+    done
+    check_gadgets "${names[@]}" || failed=1
+    check_defaults || failed=1
+    if command -v shellcheck >/dev/null 2>&1; then
+        (cd "$ROOT" && shellcheck "${SHARED[@]}" "$ROOT"/gadgets/*/*.sh) || failed=1
+    else
+        echo "Install shellcheck to check the scripts as well."
+    fi
+    return "$failed"
+}
+
+# Everything that isn't part of a gadget
+SHARED=("$ROOT"/{tmux-gadgets.tmux,dev,.github/release.sh} "$ROOT"/{lib,scripts,template}/*.sh)
+
+case "$1:$#" in
+    new:2) new_gadget "$2" ;;
+    status:2)
+        load_gadget "$2" || { echo "There is no gadget '$2'" >&2; exit 1; }
+        gadget_status
+        ;;
+    menu:2) "$ROOT/scripts/run.sh" "$2" menu ;;
+    check:1) check_all ;;
+    check:*) shift; check_gadgets "$@" ;;
+    syntax:1) check_syntax "${SHARED[@]}" "$ROOT"/gadgets/*/*.sh && echo "Syntax ok with bash $BASH_VERSION" ;;
+    *) usage ;;
+esac
