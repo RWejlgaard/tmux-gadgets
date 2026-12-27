@@ -1,4 +1,5 @@
 NAME="Memory"
+LABEL="RAM:"
 ABOUT="How much memory is in use."
 MENU="History and the largest programs"
 MENU_SIZE=76x30
@@ -16,5 +17,5 @@ gadget_status() {
     fi
     [ -z "$percent" ] && return
     record "$percent"
-    echo "RAM: $(paint "$(level "$percent")" "$percent%")"
+    paint "$(level "$percent")" "$percent%"
 }

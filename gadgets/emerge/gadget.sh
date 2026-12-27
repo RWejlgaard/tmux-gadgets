@@ -1,10 +1,11 @@
 NAME="Emerge"
+LABEL="EMERGE:"
 ABOUT="Progress of a running emerge on Gentoo. Only shows while something is being merged."
 MENU="Time left and recently finished packages"
 MENU_SIZE=76x24
 NEEDS="Membership of the portage group, and genlop for the time left"
 
-# Progress of a running emerge, e.g. "EMERGE: 12/47 rust".
+# Progress of a running emerge, e.g. "12/47 rust".
 gadget_status() {
     [ -f /etc/gentoo-release ] || return
     local log=/var/log/emerge.log progress
@@ -28,5 +29,5 @@ gadget_status() {
             print out
         }')
     [ -z "$progress" ] && return
-    echo "EMERGE: $(paint yellow "$progress")"
+    paint yellow "$progress"
 }

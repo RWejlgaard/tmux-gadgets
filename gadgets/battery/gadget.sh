@@ -1,4 +1,5 @@
 NAME="Battery"
+LABEL="BAT:"
 ABOUT="Charge, and the time until it's empty or full."
 MENU="History, power draw, health and power profile"
 MENU_SIZE=76x22
@@ -61,5 +62,5 @@ gadget_status() {
         [ "$remain" -ge 60 ] && left="$((remain / 60))h $left"
         left=" - $left"
     fi
-    echo "BAT: $(paint "$(level "$percent")" "$percent%")$left"
+    echo "$(paint "$(level "$percent")" "$percent%")$left"
 }

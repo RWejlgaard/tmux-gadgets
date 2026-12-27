@@ -1,5 +1,7 @@
 # What the settings show about the gadget
 NAME="@NAME@"
+# In front of what gadget_status prints. People can change it in the settings.
+LABEL="@NAME@:"
 ABOUT="Says hello."
 MENU="Who's logged in"
 # Tools it can't do without, if any
@@ -14,7 +16,7 @@ SETTINGS=(
     "greeting|Greeting|text|Hello"
 )
 
-# Prints the text for the status bar, on one line. Print nothing to hide the gadget.
+# Prints the text for the status bar after the label, on one line. Print nothing to hide the gadget.
 # This runs every few seconds, so it has to be quick.
 gadget_status() {
     echo "$(setting greeting) $(paint green "$USER")"

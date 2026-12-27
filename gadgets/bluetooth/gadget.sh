@@ -1,4 +1,5 @@
 NAME="Bluetooth"
+LABEL="BT:"
 ABOUT="Whether Bluetooth is on or off."
 MENU="Connect, disconnect and pair devices"
 MENU_SIZE=52x20
@@ -19,8 +20,8 @@ gadget_status() {
         esac
     fi
     if [ "$state" = on ]; then
-        echo "BT: $(paint green ON)"
+        paint green ON
     else
-        echo "BT: $(paint red OFF)"
+        paint red OFF
     fi
 }
