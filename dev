@@ -23,7 +23,7 @@ valid_name() {
     # tmux allows 15 bytes for the name of a clickable range
     [ "${#1}" -le 15 ] || { echo "a name can have at most 15 characters"; return 1; }
     case "$1" in
-        settings|close|window|session|pane|left|right|control) echo "'$1' has a meaning to the plugin or tmux"; return 1 ;;
+        settings|folder|close|window|session|pane|left|right|control) echo "'$1' has a meaning to the plugin or tmux"; return 1 ;;
     esac
 }
 
