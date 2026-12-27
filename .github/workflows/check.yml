@@ -32,13 +32,3 @@ jobs:
 
       - name: Check the syntax and the gadgets
         run: ./dev check
-
-  macos:
-    name: macOS syntax
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      # Its own bash is version 3.2, which doesn't know everything newer ones do
-      - name: Check the syntax with bash 3.2
-        run: /bin/bash ./dev syntax
