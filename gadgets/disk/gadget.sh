@@ -1,4 +1,5 @@
 NAME="Disk"
+LABEL="DSK:"
 ABOUT="How full the root filesystem is."
 MENU="History and free space per filesystem"
 MENU_SIZE=76x24
@@ -12,5 +13,5 @@ gadget_status() {
     read -r used percent <<< "$(df -Pk / | awk 'NR == 2 { print $3 / 1048576, $5 + 0 }')"
     [ -z "$percent" ] && return
     record "$used"
-    echo "DSK: $(paint "$(level "$percent")" "$percent%")"
+    paint "$(level "$percent")" "$percent%"
 }

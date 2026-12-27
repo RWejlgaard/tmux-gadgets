@@ -81,9 +81,11 @@ check_gadget() {
     elif [ -n "$MENU" ]; then
         echo "MENU is set, but there is no menu.sh or open.sh"
     fi
-    for entry in ${SETTINGS[@]+"${SETTINGS[@]}"}; do
+    # The first one is the label that load_gadget adds
+    for entry in "${SETTINGS[@]:1}"; do
         IFS='|' read -r key label kind default <<< "$entry"
         [[ "$key" =~ ^[a-z0-9_]+$ ]] || echo "setting '$key': a key can only have a-z, 0-9 and _"
+        [ "$key" != label ] || echo "setting 'label' is there already, set its default with LABEL"
         [ -n "$label" ] || echo "setting '$key' has no label"
         case "$kind" in
             text) ;;
@@ -95,6 +97,9 @@ check_gadget() {
     if declare -f gadget_status >/dev/null; then
         errors=$(gadget_status 2>&1 >/dev/null)
         [ -z "$errors" ] || echo "gadget_status prints errors: $errors"
+        [ -z "$LABEL" ] || case "$(gadget_status 2>/dev/null)" in
+            "$LABEL"*) echo "gadget_status prints LABEL, which is added by itself" ;;
+        esac
         [ "$(gadget_status 2>/dev/null | wc -l)" -le 1 ] || echo "gadget_status prints more than one line"
     else
         echo "there is no gadget_status function"
@@ -154,7 +159,7 @@ case "$1:$#" in
     new:2) new_gadget "$2" ;;
     status:2)
         load_gadget "$2" || { echo "There is no gadget '$2'" >&2; exit 1; }
-        gadget_status
+        status_text
         ;;
     menu:2) "$ROOT/scripts/run.sh" "$2" menu ;;
     check:1) check_all ;;

@@ -1,4 +1,5 @@
 NAME="Wi-Fi"
+LABEL="WLAN:"
 ABOUT="Whether Wi-Fi is on or off."
 MENU="Network selector"
 NEEDS="NetworkManager on Linux"
@@ -11,9 +12,9 @@ gadget_status() {
         rfkill list wifi 2>/dev/null | grep -q "blocked: yes" && on=0
     fi
     if [ "$on" = 1 ]; then
-        echo "WLAN: $(paint green ON)"
+        paint green ON
     else
-        echo "WLAN: $(paint red OFF)"
+        paint red OFF
     fi
 }
 

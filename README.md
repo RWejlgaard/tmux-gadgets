@@ -101,7 +101,11 @@ yourself:
 
 - `gadgets.conf` has a gadget per line from left to right, with a `#` in front of
   the disabled ones.
-- `settings.conf` has the settings that aren't the default, like `cpu.warn=60`.
+- `settings.conf` has the settings that aren't the default, like `cpu.warn=60` or
+  `wlan.label=Wi-Fi`.
+
+Every gadget has a label, the text in front of it. Change `CPU:` to `Processor`, to
+an icon, or to nothing at all.
 
 ### Folders
 

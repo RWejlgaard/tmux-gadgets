@@ -1,4 +1,5 @@
 NAME="Temperature"
+LABEL="TEMP:"
 ABOUT="Temperature of the processor."
 MENU="History and all sensors"
 MENU_SIZE=76x28
@@ -29,5 +30,5 @@ gadget_status() {
     fi
     [ -z "$temp" ] && return
     record "$temp"
-    echo "TEMP: $(paint "$(level "$temp")" "$temp°C")"
+    paint "$(level "$temp")" "$temp°C"
 }

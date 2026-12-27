@@ -99,15 +99,28 @@ find_gadget() {
     return 1
 }
 
+# What the loaded gadget shows on the status bar: its label and its gadget_status, or
+# nothing if that is empty
+status_text() {
+    local text label
+    text=$(gadget_status)
+    text=${text%%$'\n'*}
+    [ -z "$text" ] && return
+    label=$(plain "$(setting label)")
+    printf '%s\n' "${label:+$label }$text"
+}
+
 # Loads the gadget.sh of a gadget and its settings. Do this in a subshell to load
 # more than one.
 load_gadget() {
     local line entry key rest
     find_gadget "$1" || return 1
     GADGET=$1
-    NAME=$1 ABOUT="" MENU="" MENU_SIZE=76x26 NEEDS="" SETTINGS=()
+    NAME=$1 LABEL="" ABOUT="" MENU="" MENU_SIZE=76x26 NEEDS="" SETTINGS=()
     # shellcheck source=/dev/null
     . "$GADGET_DIR/gadget.sh" || return 1
+    # Every gadget has this one, see status_text
+    SETTINGS=("label|Label (can be empty)|text|$LABEL" ${SETTINGS[@]+"${SETTINGS[@]}"})
 
     for entry in ${SETTINGS[@]+"${SETTINGS[@]}"}; do
         # key|label|kind|default

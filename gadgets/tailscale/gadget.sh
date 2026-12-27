@@ -1,4 +1,5 @@
 NAME="Tailscale"
+LABEL="TS:"
 ABOUT="Whether Tailscale is on, and the exit node if you use one. Red when that is offline."
 MENU="Choose an exit node, connect to machines, turn it on or off"
 NEEDS="tailscale. On Linux, let your user change it with: sudo tailscale set --operator=$USER"
@@ -19,10 +20,10 @@ gadget_status() {
     fi
     if [ -n "$name" ]; then
         [ "${#name}" -gt 20 ] && name="${name:0:19}…"
-        [ "$online" = online ] && echo "TS: $(paint green "$name")" || echo "TS: $(paint red "$name")"
-    elif [ "$state" = on ]; then echo "TS: $(paint green ON)"
-    elif [ "$state" = login ]; then echo "TS: $(paint yellow LOGIN)"
-    else echo "TS: $(paint red OFF)"
+        [ "$online" = online ] && paint green "$name" || paint red "$name"
+    elif [ "$state" = on ]; then paint green ON
+    elif [ "$state" = login ]; then paint yellow LOGIN
+    else paint red OFF
     fi
 }
 

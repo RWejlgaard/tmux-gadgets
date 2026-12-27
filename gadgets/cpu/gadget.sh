@@ -1,4 +1,5 @@
 NAME="CPU"
+LABEL="CPU:"
 ABOUT="How busy the processor is."
 MENU="History, load and top processes"
 MENU_SIZE=76x30
@@ -26,5 +27,5 @@ gadget_status() {
         percent=$(((busy - busy_before) * 100 / (total - total_before)))
     fi
     record "$percent"
-    echo "CPU: $(paint "$(level "$percent")" "$percent%")"
+    paint "$(level "$percent")" "$percent%"
 }

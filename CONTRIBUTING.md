@@ -25,6 +25,7 @@ The only file you need:
 
 ```bash
 NAME="Load"
+LABEL="LOAD:"
 ABOUT="Load average of the last minute."
 SETTINGS=(
     "warn|Yellow from|number|4"
@@ -35,11 +36,11 @@ gadget_status() {
     local load
     load=$(cut -d ' ' -f 1 /proc/loadavg)
     record "$load"
-    echo "LOAD: $(paint "$(level "${load%.*}")" "$load")"
+    paint "$(level "${load%.*}")" "$load"
 }
 ```
 
-`gadget_status` prints one line for the status bar. Print nothing to hide the
+`gadget_status` prints one line for the status bar, which shows after the label. Print nothing to hide the
 gadget, for example when the hardware isn't there. It runs every few seconds, one
 gadget after the other, so it has to be quick: get anything slow in the background
 and show the last result.
@@ -47,6 +48,7 @@ and show the last result.
 | Variable | |
 | --- | --- |
 | `NAME` | Name in the settings and menus |
+| `LABEL` | Text in front of the status, like `CPU:`. Leave it out for a gadget that speaks for itself, like the clock |
 | `ABOUT` | What it shows, in a sentence |
 | `MENU` | What its menu is for, if it has one |
 | `MENU_SIZE` | Size of the menu in columns and rows, `76x26` by default |
@@ -61,6 +63,12 @@ kind is one of:
 - `number`, a whole number
 - `text`
 - a list of choices, like `on,off`
+
+Whatever people change is kept in their own `settings.conf`. They get the default
+until then, also when a new version changes it.
+
+You don't have to do anything for the label: every gadget has a setting for it, with
+`LABEL` as the default. So `gadget_status` shouldn't print it.
 
 ### Functions you can use
 

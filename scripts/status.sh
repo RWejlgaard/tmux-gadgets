@@ -36,8 +36,7 @@ for ((g = 0; g < ${#GADGETS[@]}; g++)); do
     [ "${ENABLED[$g]}" = 1 ] || continue
     [ "${INSIDE[$g]}" = 1 ] && [ "$folder_on" = 0 ] && continue
 
-    result=$( (load_gadget "$name" && gadget_status) 2>/dev/null)
-    result=${result%%$'\n'*}
+    result=$( (load_gadget "$name" && status_text) 2>/dev/null)
     [ -z "$result" ] && continue
     if [ "${INSIDE[$g]}" = 1 ]; then
         contents+="folder:$folder $name $result"$'\n'
