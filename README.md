@@ -11,6 +11,7 @@ WLAN: ON | BT: ON | BAT: 81% - 5h 5m | CPU: 4% | RAM: 21% | TEMP: 41°C | DSK: 6
 | --- | --- | --- |
 | `emerge` | Progress of a running `emerge` (Gentoo) | Time left and recently finished packages |
 | `wlan` | Wi-Fi on or off | Network selector |
+| `tailscale` | Tailscale on or off, or the exit node | Exit nodes, SSH to machines, on and off |
 | `bluetooth` | Bluetooth on or off | Connect, disconnect and pair devices |
 | `battery` | Charge and time left | History graph, power draw, health, power profile |
 | `cpu` | CPU use | History graph, load, top processes |
@@ -154,6 +155,15 @@ Everything is optional; without it, a gadget or part of its menu is missing.
   `portage` group.
 - **macOS**: `blueutil` for the Bluetooth menu and `osx-cpu-temp` for the
   temperature. The Wi-Fi menu only turns it on or off and opens the settings.
+- **Tailscale**: the `tailscale` command. On Linux, only root can change the exit node
+  or turn Tailscale on and off, unless you make your user its operator. Do this once:
+
+  ```sh
+  sudo tailscale set --operator=$USER
+  ```
+
+  Without it the gadget still shows the status, but the menu asks for your password
+  for every change. You can also press `a` when it asks, which does the same.
 
 ## History
 
