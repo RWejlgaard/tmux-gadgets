@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# One at a time, so that two merges don't end up with the same version
+concurrency:
+  group: release
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # All commits and tags, to find the last release
+          fetch-depth: 0
+
+      - name: Release if there is something to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(.github/release.sh next)
+          if [ -z "$version" ]; then
+            echo "Nothing to release" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh release create "$version" --target "$GITHUB_SHA" --title "$version" --generate-notes
+          echo "Released $version" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,44 @@
+name: Check
+
+on:
+  pull_request:
+    # "edited" is for changes to the title
+    types: [opened, synchronize, reopened, edited]
+  # By release.yml
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: Title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Through the environment, because anyone can put anything in a title
+      - name: Check that the title is a conventional commit
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: .github/release.sh check-title "$TITLE"
+
+  gadgets:
+    name: Gadgets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the syntax and the gadgets
+        run: ./dev check
+
+  macos:
+    name: macOS syntax
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Its own bash is version 3.2, which doesn't know everything newer ones do
+      - name: Check the syntax with bash 3.2
+        run: /bin/bash ./dev syntax

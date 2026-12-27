@@ -1,0 +1,152 @@
+# Making a gadget
+
+A gadget is a folder in `gadgets/` with a few small bash files. Nothing else has
+to know about it: the settings find it by themselves.
+
+```sh
+./dev new weather       # start from the template
+./dev status weather    # print what it shows on the status bar
+./dev menu weather      # try its menu in this terminal
+./dev check weather     # look for mistakes
+```
+
+Then turn it on in the settings: `prefix + g`, End, Enter. New gadgets are off
+until someone does that.
+
+If the plugin is installed with TPM, work in your own clone and load that one, with
+`run-shell ~/path/to/tmux-gadgets/tmux-gadgets.tmux` instead of the `@plugin` line.
+For a gadget that's only for yourself you don't need a clone: put its folder in
+`~/.config/tmux-gadgets/gadgets/`. A gadget there replaces a built-in one with the
+same name.
+
+## gadget.sh
+
+The only file you need:
+
+```bash
+NAME="Load"
+ABOUT="Load average of the last minute."
+SETTINGS=(
+    "warn|Yellow from|number|4"
+    "crit|Red from|number|8"
+)
+
+gadget_status() {
+    local load
+    load=$(cut -d ' ' -f 1 /proc/loadavg)
+    record "$load"
+    echo "LOAD: $(paint "$(level "${load%.*}")" "$load")"
+}
+```
+
+`gadget_status` prints one line for the status bar. Print nothing to hide the
+gadget, for example when the hardware isn't there. It runs every few seconds, one
+gadget after the other, so it has to be quick: get anything slow in the background
+and show the last result.
+
+| Variable | |
+| --- | --- |
+| `NAME` | Name in the settings and menus |
+| `ABOUT` | What it shows, in a sentence |
+| `MENU` | What its menu is for, if it has one |
+| `MENU_SIZE` | Size of the menu in columns and rows, `76x26` by default |
+| `NEEDS` | Tools it can't do without |
+| `SETTINGS` | What can be changed, see below |
+
+### Settings
+
+Each one is `"key|label|kind|default"`, and `setting <key>` prints its value. The
+kind is one of:
+
+- `number`, a whole number
+- `text`
+- a list of choices, like `on,off`
+
+### Functions you can use
+
+| Function | |
+| --- | --- |
+| `setting <key>` | Prints the value of a setting |
+| `paint <colour> <text>` | Text in a tmux colour |
+| `level <value>` | Prints `green`, `yellow` or `red`, going by settings called `warn` and `crit`. Low values are the bad ones if `crit` is lower than `warn` |
+| `record <number>` | Adds to the history for the graph |
+| `plain <text>` | Makes text from elsewhere safe to show |
+
+Use `plain` for anything you don't control, like the name of a song or a network.
+tmux runs commands in text that looks like `#(command)`.
+
+`$OS` is `Linux` or `Darwin`, and `$GADGET_DIR` is the gadget's own folder.
+
+## menu.sh
+
+Runs when someone clicks the gadget or opens it with the keyboard. Its `gadget.sh`
+is loaded already, so you can use the functions and settings from there.
+
+### A graph
+
+If you use `record`, this is a complete menu:
+
+```bash
+graph_menu
+```
+
+Define `details` before it to print something below the graph; it gets the number
+of rows that are left. Set `GRAPH_UNIT` if the values aren't percentages, and
+`GRAPH_ZOOM` if they don't go from 0 to 100. See `lib/graph.sh`, and
+`gadgets/cpu` and `gadgets/disk` for examples.
+
+### Anything else
+
+```bash
+count=0
+
+draw() {
+    printf '\n  Pressed %s%d%s times\n' "$BOLD" "$count" "$RESET"
+}
+
+on_key() {
+    [ "$1" = Space ] && count=$((count + 1))
+}
+
+FOOTER="space count   q close"
+ui_loop
+```
+
+`draw` prints the contents and is called after every key and every `REFRESH`
+seconds. `on_key` and `on_click` are optional. `ui_loop` takes care of the rest,
+such as closing with `q` and Escape. The names of the keys are in `lib/ui.sh`, and
+`gadgets/clock` uses all of it.
+
+### open.sh
+
+With an `open.sh` instead of a `menu.sh` nothing is opened for you. Use it for a
+menu made by tmux itself, with `show_menu`, like `gadgets/wlan` does.
+
+## Before you open a pull request
+
+- `./dev check` passes, also with [ShellCheck](https://www.shellcheck.net/)
+  installed. CI runs the same.
+- It works with bash 3.2 if it's for macOS too: no `mapfile`, no associative arrays,
+  no `${x,,}`.
+- It prints nothing on systems it doesn't support.
+- It's in the table in the README.
+- `gadgets/default.conf` is only for what nearly everyone wants to see. Leave new
+  gadgets out of it.
+
+### The title
+
+Pull requests are squashed into one commit with the title of the pull request, and
+that decides the next version. So it has to be a
+[conventional commit](https://www.conventionalcommits.org/):
+
+| Title | For | Version |
+| --- | --- | --- |
+| `major: ...` | Something that breaks for users, like a setting that's gone | 1.2.3 → 2.0.0 |
+| `feat: ...` | Something new, like a gadget | 1.2.3 → 1.3.0 |
+| `fix: ...`, `perf: ...`, `revert: ...` | Something that works better | 1.2.3 → 1.2.4 |
+| `docs: ...`, `refactor: ...`, `test: ...`, `ci: ...`, `build: ...`, `style: ...`, `chore: ...` | Everything else | No release |
+
+You can add a scope, like `fix(battery): ...`. `feat!: ...` or a line in the
+description that starts with `BREAKING CHANGE: ` also makes it a major version.
+
+The release is made as soon as the pull request is merged.
