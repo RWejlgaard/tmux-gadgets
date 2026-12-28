@@ -33,8 +33,8 @@ now_playing() {
                 -e 'end tell' 2>/dev/null
         elif has nowplaying-cli; then
             nowplaying-cli get playbackRate title artist 2>/dev/null | awk '
-                NR == 1 { if ($1 == "null") exit; print $1 > 0 ? "Playing" : "Paused"; next }
-                { print $0 == "null" ? "" : $0 }'
+                NR == 1 { if ($1 == "null") exit; print ($1 > 0 ? "Playing" : "Paused"); next }
+                { print ($0 == "null" ? "" : $0) }'
         fi
     elif has playerctl; then
         playerctl metadata --format "{{status}}"$'\n'"{{title}}"$'\n'"{{artist}}" 2>/dev/null

@@ -20,7 +20,7 @@ weather() {
     elif [ "$mem" -ge 60 ]; then printf 'cloud\tHumid, %s%% RAM\n' "$mem"
     elif [ "$cpu" -ge 25 ]; then printf 'cloud\tBreezy, %s%% CPU\n' "$cpu"
     elif [ "${temp:-0}" -ge 60 ]; then printf 'sun\tWarm, %s°C\n' "$temp"
-    else printf 'sun\tSunny%s\n' "${temp:+, $temp°C}"; fi
+    else printf 'sun\tSunny%s\n' "${temp:+, ${temp}°C}"; fi
 }
 
 gadget_status() {

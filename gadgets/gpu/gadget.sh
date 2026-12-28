@@ -22,7 +22,7 @@ read_gpu() {
             match($0, /"Device Utilization %"=[0-9]+/) { busy = substr($0, RSTART + 23, RLENGTH - 23) }
             match($0, /"In use system memory"=[0-9]+/) { used = int(substr($0, RSTART + 23, RLENGTH - 23) / 1048576) }
             match($0, /"model" = "[^"]*"/) { name = substr($0, RSTART + 11, RLENGTH - 12) }
-            END { if (busy != "") print busy, used == "" ? "-" : used, "-", "-", name == "" ? "GPU" : name }'
+            END { if (busy != "") print busy, (used == "" ? "-" : used), "-", "-", (name == "" ? "GPU" : name) }'
         return
     fi
     if has nvidia-smi; then

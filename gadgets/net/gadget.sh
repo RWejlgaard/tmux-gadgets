@@ -16,9 +16,10 @@ list_devices() {
     local wanted
     wanted=$(setting device)
     if [ "$OS" = "Darwin" ]; then
-        # The column with the address can be missing, so count from the end
+        # The column with the address can be missing, so count from the end. A Mac has several
+        # that are never used, for its ports.
         netstat -ibn 2>/dev/null | awk -v wanted="$wanted" '
-            $3 ~ /^<Link/ && (wanted == "" ? $1 ~ /^en/ : $1 == wanted) { print $1, $(NF - 4), $(NF - 1) }'
+            $3 ~ /^<Link/ && (wanted == "" ? $1 ~ /^en/ && $(NF - 4) + $(NF - 1) > 0 : $1 == wanted) { print $1, $(NF - 4), $(NF - 1) }'
         return
     fi
     awk -F'[: ]+' -v wanted="$wanted" 'NR > 2 {

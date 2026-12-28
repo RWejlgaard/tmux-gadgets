@@ -248,17 +248,17 @@ load_preview() {
         kind=$(((inner - ${#line}) / 2))
         preview+=("┌${side:0:$kind}$line${side:0:$((inner - ${#line} - kind))}┐")
     else
-        preview+=("┌$side┐")
+        preview+=("┌${side}┐")
     fi
     for line in "${lines[@]}"; do
         if [ "$line" = --- ]; then
-            preview+=("├$side┤")
+            preview+=("├${side}┤")
         else
             render "$line" "$inner"
-            preview+=("│$RENDERED│")
+            preview+=("│${RENDERED}│")
         fi
     done
-    preview+=("└$side┘")
+    preview+=("└${side}┘")
 }
 
 # ---- Drawing ------------------------------------------------------------------

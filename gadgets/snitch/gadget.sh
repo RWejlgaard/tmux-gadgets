@@ -19,7 +19,7 @@ list_listeners() {
         } 2>/dev/null | awk '
             /^---$/ { listed = 1; next }
             !listed { if ($2 ~ /\.monitor$/) monitor[$1] = 1; next }
-            function finish() { if (open && !(source in monitor) && !corked) print "MIC", name == "" ? "something" : name }
+            function finish() { if (open && !(source in monitor) && !corked) print "MIC", (name == "" ? "something" : name) }
             /^Source Output #/ { finish(); open = 1; name = ""; source = ""; corked = 0 }
             $1 == "Source:" { source = $2 }
             $1 == "Corked:" { corked = $2 == "yes" }

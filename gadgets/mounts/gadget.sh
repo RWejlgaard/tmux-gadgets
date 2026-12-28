@@ -53,11 +53,14 @@ list_drives_macos() {
             $1 == "Volume Name" { name = $2 }
             $1 == "Mount Point" { mount = $2 }
             $1 == "Type (Bundle)" { type = $2 }
+            $1 == "Protocol" { protocol = $2 }
             $1 == "Disk Size" || $1 == "Volume Total Space" { size = $2; sub(/ \(.*/, "", size); sub(/ /, "", size) }
             END {
+                # Such as the simulators of Xcode
+                if (protocol == "Disk Image") exit
                 # Without a type it is a part for the system itself
                 if (device == "" || type == "" || name ~ /^Not applicable/ || name == "EFI") exit
-                printf "%s\t%s\t%s\t%s\t%s\t%s\n", device, drive, size == "" ? "-" : size, type, name == "" ? "Untitled" : name, mount == "" ? "-" : mount
+                printf "%s\t%s\t%s\t%s\t%s\t%s\n", device, drive, (size == "" ? "-" : size), type, (name == "" ? "Untitled" : name), (mount == "" ? "-" : mount)
             }'
     done
 }

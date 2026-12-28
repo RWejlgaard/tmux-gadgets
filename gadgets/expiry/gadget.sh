@@ -28,7 +28,7 @@ check_site() {
                 month = (index("JanFebMarAprMayJunJulAugSepOctNovDec", $1) + 2) / 3
                 date = sprintf("%04d-%02d-%02d", $4, month, $2)
             }
-            END { print date == "" ? "-" : date, "cert", name }'
+            END { print (date == "" ? "-" : date), "cert", name }'
 }
 
 check_domain() {
@@ -38,7 +38,7 @@ check_domain() {
             match($0, /[0-9][0-9][0-9][0-9][-.\/][0-9][0-9][-.\/][0-9][0-9]/) && date == "" {
                 date = substr($0, RSTART, RLENGTH); gsub(/[.\/]/, "-", date)
             }
-        END { print date == "" ? "-" : date, "domain", name }'
+        END { print (date == "" ? "-" : date), "domain", name }'
 }
 
 check_expiry() {
