@@ -1,0 +1,12 @@
+#[fg=yellow]19 days#[fg=default]
+
+
+  #[bold]Disk full in
+
+  #[bold]19 days#[default], on Sat 16 Jan
+
+  #[dim]Free#[default]              64 GB
+  #[dim]Grows#[default]             3.40 GB a day
+  #[dim]Looked at#[default]         the last 6.8 days
+
+  #[dim]q close

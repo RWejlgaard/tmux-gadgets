@@ -1,0 +1,14 @@
+4.1 km
+
+
+  #[bold]Odometer
+
+  #[bold]4.1 km#[default], or 912,400 lines
+
+  A football pitch             39.1 times
+  The Eiffel Tower             12.4 times
+  Mount Everest                0.5 times
+  A marathon                   9.7 %
+  The way to the moon          0.0 %
+
+  #[dim]q close

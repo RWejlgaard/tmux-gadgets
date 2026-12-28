@@ -1,0 +1,23 @@
+↓2.1M ↑80K
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                                 Traffic#[default]
+
+  #[dim]  2934K │#[default]                    #[fg=colour4]▁ ▁
+  #[dim]        │#[default]                 #[fg=colour4]▄██████
+  #[dim]        │#[default]                 #[fg=colour4]███████                  ▁▁▁▁▁▁▁▁▁▁▁▁▁▂
+  #[dim]        │#[default]                 #[fg=colour4]███████                  ██████████████
+  #[dim]  1318K │#[default]                 #[fg=colour4]███████▁                 ██████████████▅
+  #[dim]        │#[default]                 #[fg=colour4]████████                ████████████████
+  #[dim]        │#[default]                 #[fg=colour4]████████                ████████████████
+  #[dim]    62K │#[default]#[fg=colour4]▇▇▇▇█▇▇██▇▇▇███▇█████████▇█▇███▇██▇▇▇████████████████████▇▇█
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]413K#[default]   avg #[bold]1047K#[default]   min #[bold]301K#[default]   max #[bold]2695K
+
+  #[dim]Since it came up     Received       Sent
+  wlan0                     18G       1.3G
+  eth0                     700M        50M
+
+  #[dim]←→ or click to change period   q close

@@ -1,0 +1,17 @@
+#[fg=cyan]><>#[fg=default] ° <>< o ><> . x_x
+
+
+  #[bold]Aquarium
+
+  #[fg=colour39]   ><>
+  #[fg=colour38]                             <><
+  #[fg=colour37]                                   ><>
+  #[fg=colour36]                                             <><
+  #[fg=colour180]....................................................
+
+  #[reverse] #[fg=colour6]●#[fg=default] ><>  shop                                          #[default]
+     ><>  api
+     ><>  home
+   #[fg=colour8]●#[fg=default] x_x  deploy
+
+  #[dim]Enter switch to it   x end the session   q close

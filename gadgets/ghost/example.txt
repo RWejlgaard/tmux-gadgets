@@ -1,0 +1,16 @@
+#[fg=colour250]~(o o)~ vim...#[fg=default]
+
+
+  #[bold]Ghost
+
+  #[fg=colour250]     .-.
+  #[fg=colour250]    (o o)
+  #[fg=colour250]    | O \
+  #[fg=colour250]     \   \
+#[fg=colour250]#[fg=default]  #[fg=colour250]      `~~~'
+
+  Here lies vim              #[dim]1h ago
+  Here lies node             #[dim]6h ago
+  Here lies htop             #[dim]8h ago
+
+  #[dim]q close

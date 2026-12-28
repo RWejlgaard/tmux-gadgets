@@ -1,0 +1,16 @@
+#[fg=yellow]sshd#[fg=default]
+
+
+  #[bold]Employee of the month
+
+  #[fg=colour220]  ╔══════════════════════════════╗
+  #[fg=colour220]  ║ ★ sshd                       ║
+  #[fg=colour220]  ║   42d without a break        ║
+  #[fg=colour220]  ╚══════════════════════════════╝
+
+    cron                       41d
+    tmux: server               29d
+    postgres                   13d
+    syncthing                  4d
+
+  #[dim]q close

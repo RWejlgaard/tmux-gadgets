@@ -4,17 +4,19 @@
 #   ./dev new <name>       start a gadget from the template
 #   ./dev status <name>    print what it shows on the status bar
 #   ./dev menu <name>      run its menu in this terminal
+#   ./dev example <name>   make its example for the gallery, from what it shows now
 #   ./dev check [name...]  look for mistakes, in everything by default
 #   ./dev syntax           only check the syntax, with the bash that runs this
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$ROOT/lib/common.sh"
 . "$ROOT/lib/ui.sh"
+. "$ROOT/lib/gallery.sh"
 # Don't mix tries into the real history
 export NO_RECORD=1
 
 usage() {
-    sed -n '3,8s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"
+    sed -n '3,9s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"
     exit 1
 }
 
@@ -32,13 +34,14 @@ new_gadget() {
     problem=$(valid_name "$1") || { echo "Can't use that: $problem" >&2; exit 1; }
     [ -e "$dir" ] && { echo "gadgets/$1 already exists" >&2; exit 1; }
     mkdir "$dir" || exit 1
-    for file in "$ROOT"/template/*.sh; do
+    for file in "$ROOT"/template/*; do
         sed "s/@NAME@/$1/" "$file" > "$dir/${file##*/}"
     done
     echo "Made gadgets/$1. Next:"
     echo "  ./dev status $1    see what it shows"
     echo "  ./dev menu $1      try its menu"
-    echo "  prefix + g, End, Enter   turn it on in the settings"
+    echo "  ./dev example $1   make the example that the gallery shows
+  prefix + g, End, Enter, a   turn it on"
 }
 
 # Prints an error for each script that bash can't parse
@@ -75,6 +78,9 @@ check_gadget() {
     # load_gadget falls back to the name of the folder
     grep -q '^NAME=.' "$GADGET_DIR/gadget.sh" || echo "NAME is missing"
     [ -n "$ABOUT" ] || echo "ABOUT is missing"
+    # shellcheck disable=SC2031 # load_gadget sets it here too
+    case " ${CATEGORIES[*]} " in *" $CATEGORY "*) ;; *) echo "CATEGORY has to be one of: ${CATEGORIES[*]}" ;; esac
+    [ "$GADGET_DIR" = "$ROOT/gadgets/$1" ] && check_example
     [[ "$MENU_SIZE" =~ ^[0-9]+x[0-9]+$ ]] || echo "MENU_SIZE isn't <width>x<height>"
     if [ -f "$GADGET_DIR/menu.sh" ] || [ -f "$GADGET_DIR/open.sh" ]; then
         [ -n "$MENU" ] || echo "MENU doesn't say what the menu is for"
@@ -104,6 +110,135 @@ check_gadget() {
     else
         echo "there is no gadget_status function"
     fi
+}
+
+# Prints a line for each mistake in the example of the loaded gadget
+check_example() {
+    local file="$GADGET_DIR/example.txt" line number=0 max=$((${MENU_SIZE%x*} - 2))
+    [ -f "$file" ] || { echo "example.txt is missing, make it with: ./dev example $GADGET"; return; }
+    grep -q $'\e' "$file" && echo "example.txt has escape sequences, use #[fg=red] and the like"
+    while IFS= read -r line || [ -n "$line" ]; do
+        number=$((number + 1))
+        visible_width "$line"
+        case "$number" in
+            1)
+                [ "$WIDTH" -gt 0 ] || echo "example.txt has to start with what is on the status bar"
+                [ -n "$LABEL" ] && [[ "$line" = "$LABEL"* ]] && echo "example.txt starts with LABEL, which is added by itself"
+                ;;
+            2) [ -z "$line" ] || echo "the second line of example.txt has to be empty" ;;
+            *)
+                [ -f "$GADGET_DIR/open.sh" ] || [ "$WIDTH" -le "$max" ] ||
+                    echo "line $number of example.txt is wider than the menu"
+                ;;
+        esac
+    done < "$file"
+    [ -z "$MENU" ] || [ "$number" -gt 2 ] || echo "example.txt doesn't show the menu"
+}
+
+# Turns escape sequences into styles of tmux, and several empty lines into one
+to_styles() {
+    awk '
+        function colour(kind, n) { return kind "=colour" n }
+        function style(codes, c, n, i, out, s) {
+            n = split(codes == "" ? "0" : codes, c, ";")
+            for (i = 1; i <= n; i++) {
+                s = ""
+                if (c[i] == 0) { s = "default"; attributes = fg = bg = "" }
+                else if (c[i] == 1) s = "bold"
+                else if (c[i] == 2) s = "dim"
+                else if (c[i] == 7) s = "reverse"
+                else if (c[i] == 22) s = "nobold"
+                else if (c[i] == 27) s = "noreverse"
+                else if (c[i] == 39) s = "fg=default"
+                else if (c[i] == 49) s = "bg=default"
+                else if (c[i] >= 30 && c[i] <= 37) s = colour("fg", c[i] - 30)
+                else if (c[i] >= 40 && c[i] <= 47) s = colour("bg", c[i] - 40)
+                else if (c[i] >= 90 && c[i] <= 97) s = colour("fg", c[i] - 82)
+                else if ((c[i] == 38 || c[i] == 48) && c[i + 1] == 5) { s = colour(c[i] == 38 ? "fg" : "bg", c[i + 2]); i += 2 }
+                if (s != "") out = out (out == "" ? "" : ",") s
+                if (s ~ /^fg/) fg = s == "fg=default" ? "" : "#[" s "]"
+                else if (s ~ /^bg/) bg = s == "bg=default" ? "" : "#[" s "]"
+                else if (s != "" && s != "default") attributes = attributes "#[" s "]"
+            }
+            return out == "" ? "" : "#[" out "]"
+        }
+        {
+            # A style goes on on the next line, but in an example each line is on its own
+            out = attributes fg bg
+            while (match($0, /\033\[[0-9;]*m/)) {
+                out = out substr($0, 1, RSTART - 1) style(substr($0, RSTART + 2, RLENGTH - 3))
+                $0 = substr($0, RSTART + RLENGTH)
+            }
+            out = out $0
+            gsub(/\033\([A-Z0-9]|\016|\017/, "", out)
+            while (sub(/^(#\[[^]]*\])*#\[default\]/, "", out)) {}
+            # Highlighted spaces are part of what it looks like
+            if (out !~ /#\[reverse\]/) sub(/( |#\[[^]]*\])+$/, "", out)
+            sub(/ +$/, "", out)
+            if (out == "") { empty = 1; next }
+            if (empty) print ""
+            empty = 0
+            print out
+        }'
+}
+
+# print_menu <title> <name> <key> <command>...: what show_menu would open
+print_menu() {
+    local width=0 i
+    local -a lines=("$1") keys=("")
+    shift
+    while [ $# -gt 0 ]; do
+        if [ -z "$1" ]; then
+            lines+=(---) keys+=("")
+            shift
+            continue
+        fi
+        lines+=("$1") keys+=("$2")
+        [ "${#1}" -gt "$width" ] && width=${#1}
+        shift 3
+    done
+    printf '%s\n' "${lines[0]}"
+    for ((i = 1; i < ${#lines[@]}; i++)); do
+        case "${lines[$i]}" in
+            ---) echo --- ;;
+            -*) printf ' #[dim]%s#[default]\n' "${lines[$i]#-}" ;;
+            *) printf ' %s%*s%s\n' "${lines[$i]}" $((width - ${#lines[$i]} + 1)) "" "${keys[$i]:+ (${keys[$i]}) }" ;;
+        esac
+    done
+}
+
+make_example() {
+    local text file="$GADGET_DIR/example.txt" server="gadgets-example-$$"
+    text=$(CACHE_WAIT=1 gadget_status)
+    [ -n "$text" ] || { echo "It shows nothing right now, so there is nothing to make an example of." >&2; exit 1; }
+    case "$text" in *'#{'*) text=$(strip_styles "$text") ;; esac
+    {
+        printf '%s\n' "$text"
+        if [ -f "$GADGET_DIR/open.sh" ]; then
+            echo
+            (
+                # shellcheck disable=SC2329 # open.sh calls these two
+                show_menu() { print_menu "$@"; }
+                # Nothing should open, and there has to be room for everything
+                # shellcheck disable=SC2329
+                tmux() { [[ "$*" = *client_height* ]] && echo 40; }
+                CLIENT="" MENU_X=""
+                set --
+                . "$GADGET_DIR/open.sh"
+            )
+        elif [ -f "$GADGET_DIR/menu.sh" ]; then
+            echo
+            tmux -L "$server" -f /dev/null new-session -d -x $((${MENU_SIZE%x*} - 2)) -y $((${MENU_SIZE#*x} - 2)) \
+                "'$ROOT/scripts/run.sh' $GADGET menu" \; set-option -g status off
+            # Some things take a moment to show up
+            sleep 4
+            tmux -L "$server" capture-pane -e -p | to_styles
+            tmux -L "$server" kill-server
+        fi
+    } > "$file"
+    cat "$file"
+    echo
+    echo "Made ${file#"$ROOT/"}. Everyone can see it, so take out anything that is private." >&2
 }
 
 # check_gadgets <name>...
@@ -159,7 +294,12 @@ case "$1:$#" in
     new:2) new_gadget "$2" ;;
     status:2)
         load_gadget "$2" || { echo "There is no gadget '$2'" >&2; exit 1; }
-        status_text
+        # There is no next time to show the result of something slow
+        CACHE_WAIT=1 status_text
+        ;;
+    example:2)
+        load_gadget "$2" || { echo "There is no gadget '$2'" >&2; exit 1; }
+        make_example
         ;;
     menu:2) "$ROOT/scripts/run.sh" "$2" menu ;;
     check:1) check_all ;;

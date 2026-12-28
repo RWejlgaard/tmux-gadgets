@@ -1,0 +1,10 @@
+#[fg=green]3#[fg=default]
+
+
+  #[bold]SSH connections
+
+  #[reverse] #[fg=colour2]●#[fg=default] web-1                            work:5 web                  #[default]
+   #[fg=colour2]●#[fg=default] db-1                             work:6 database
+   #[fg=colour2]●#[fg=default] oslo                             home:4 oslo
+
+  #[dim]Enter go to it   q close

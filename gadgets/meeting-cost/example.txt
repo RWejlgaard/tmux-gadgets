@@ -1,0 +1,11 @@
+#[fg=red]42m, 12 over#[fg=default]
+
+
+  #[bold]Call timer
+
+  #[dim]Took#[default]        42:18 of 30 minutes
+  #[dim]People#[default]      4, at £60 an hour
+
+  #[bold]£169.20#[default] so far
+
+  #[dim]q close

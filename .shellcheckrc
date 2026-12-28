@@ -4,7 +4,8 @@ shell=bash
 # SC1091, SC2034, SC2153, SC2154 - gadgets and the library share variables across files
 #          that ShellCheck looks at one by one.
 # SC2015 - `cond && a || b` where `a` always succeeds.
+# SC1003 - a \ at the end of a line of a drawing.
 # SC2059 - printf formats with the escape sequences from lib/ui.sh.
 # SC2162 - interactive `read` prompts where backslash mangling is irrelevant.
 # SC2012, SC2010 - `ls` on directories with predictable names (/sys).
-disable=SC1091,SC2034,SC2153,SC2154,SC2015,SC2059,SC2162,SC2012,SC2010
+disable=SC1091,SC2034,SC2153,SC2154,SC1003,SC2015,SC2059,SC2162,SC2012,SC2010

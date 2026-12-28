@@ -1,0 +1,13 @@
+#[fg=red]new kernel#[fg=default]
+
+
+  #[bold]Reboot needed
+
+  Running 6.12.58
+  #[fg=colour1]A newer kernel is installed. Reboot to use it.
+
+  #[reverse] #[fg=colour3]●#[fg=default] firefox                        6 processes                   #[default]
+   #[fg=colour3]●#[fg=default] pipewire
+   #[fg=colour3]●#[fg=default] tmux
+
+  #[dim]r check again   q close

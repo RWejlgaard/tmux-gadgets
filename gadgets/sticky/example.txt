@@ -1,0 +1,8 @@
+#[fg=yellow]Call the plumber before 4#[fg=default]
+
+
+  #[bold]Sticky note
+
+  Call the plumber before 4
+
+  #[dim]e write   x done   q close

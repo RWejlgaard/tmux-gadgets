@@ -1,0 +1,9 @@
+25m ago
+
+
+  #[bold]Saved sessions
+
+  #[reverse]   automatic            25m  ago  api home shop                 #[default]
+     friday               25h  ago  home shop
+
+  #[dim]Enter bring back   s save   x remove   q close

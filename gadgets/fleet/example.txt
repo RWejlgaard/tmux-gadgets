@@ -1,0 +1,11 @@
+#[fg=yellow]web-2 disk 88%#[fg=default]
+
+
+  #[bold]Fleet
+
+  #[dim]                              Load         Memory   Disk
+  #[reverse] #[fg=colour2]●#[fg=default] web-1                      0.42 of 4    38%      61%               #[default]
+   #[fg=colour3]●#[fg=default] web-2                      1.90 of 4    71%      88%
+   #[fg=colour2]●#[fg=default] oslo                       0.08 of 2    24%      35%
+
+  #[dim]Enter ssh   r check again   q close

@@ -1,0 +1,11 @@
+#[fg=red]cert of example.com in 6 days#[fg=default]
+
+
+  #[bold]Expiry dates
+
+  #[reverse] #[fg=colour1]●#[fg=default] cert     example.com                        6 days           #[default]
+   #[fg=colour3]●#[fg=default] date     passport                           23 days
+   #[fg=colour2]●#[fg=default] cert     example.org                        63 days
+   #[fg=colour2]●#[fg=default] domain   example.net                        71 days
+
+  #[dim]r check again   q close

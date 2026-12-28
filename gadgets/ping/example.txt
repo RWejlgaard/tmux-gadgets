@@ -1,0 +1,22 @@
+#[fg=green]28ms#[fg=default]
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                                    Ping#[default]
+
+  #[dim]   93ms │#[default]                       #[fg=colour2]▁
+  #[dim]        │#[default]                       #[fg=colour2]█
+  #[dim]        │#[default]                       #[fg=colour2]█▁
+  #[dim]        │#[default]                       #[fg=colour2]██
+  #[dim]   47ms │#[default]                       #[fg=colour2]██
+  #[dim]        │#[default]                      #[fg=colour2]▁██
+  #[dim]        │#[default]#[fg=colour2]▃▄▄▅▅▅▄▅▄▃▂▂▁         ███▃▄▄▄▅▅▅▅▄▃▃▂▁          ▁▂▃▃▄▅▄▄▅▅▄▄
+  #[dim]   12ms │#[default]#[fg=colour2]██████████████▇▇▆▆▇▇▇███████████████████▇▇▇▆▇▇▇█████████████
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]28ms#[default]   avg #[bold]27ms#[default]   min #[bold]19ms#[default]   max #[bold]86ms
+
+  #[dim]Host      #[default] 1.1.1.1                      28 ms
+  #[dim]Router    #[default] 192.168.1.1                  2 ms
+
+  #[dim]←→ or click to change period   q close

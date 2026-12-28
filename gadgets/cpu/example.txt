@@ -1,0 +1,29 @@
+#[fg=green]26%#[fg=default]
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                                     CPU#[default]
+
+  #[dim]   100% │
+  #[dim]        │
+  #[dim]        │
+  #[dim]        │#[default]                                #[fg=colour3]▃▃▅▄▅▇█▆
+  #[dim]    44% │#[default]                                #[fg=colour3]████████
+  #[dim]        │#[default]#[fg=colour2]▁▃▃▄▅▆▆▆▇▆█▇▆▅▄▃▂▁              #[fg=colour3]████████   #[fg=colour2]▂▂▃▅▅▆▆▇▇▇▇▇▅▄▄▃▁
+  #[dim]        │#[default]#[fg=colour2]██████████████████▇▇▆▃▃▂        #[fg=colour3]████████#[fg=colour2]▆▇▇█████████████████
+  #[dim]     0% │#[default]#[fg=colour2]█████████████████████████▇▇▆▅▆▅▅#[fg=colour3]████████#[fg=colour2]████████████████████
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]26%#[default]   avg #[bold]31%#[default]   min #[bold]4%#[default]   max #[bold]66%
+
+  #[dim]Load#[default] 1.42, 1.10, 0.86   #[dim]Cores#[default] 8
+
+    31.7%  firefox
+    18.2%  cargo
+     9.6%  postgres
+     4.3%  node
+     2.0%  tmux
+     1.3%  pipewire
+     0.7%  sshd
+
+  #[dim]←→ or click to change period   q close

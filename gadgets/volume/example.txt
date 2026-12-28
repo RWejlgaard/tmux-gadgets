@@ -1,0 +1,12 @@
+62%
+
+
+  #[bold]Volume
+
+  █████████████████████████░░░░░░░░░░░░░░░  62%
+
+  #[reverse] #[fg=colour2]●#[fg=default] Laptop speakers                                              #[default]
+   #[fg=colour8]●#[fg=default] Screen (HDMI)
+   #[fg=colour8]●#[fg=default] Headphones
+
+  #[dim]Enter use this output   ←→ volume   m mute   q close

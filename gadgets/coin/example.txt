@@ -1,0 +1,15 @@
+(heads)
+
+
+  #[bold]Coin
+
+  #[fg=colour220]      _______
+  #[fg=colour220]    /         \
+  #[fg=colour220]   |  HEADS    |
+  #[fg=colour220]    \_______/
+
+  So it is #[bold]tabs#[default].
+
+  #[dim]So far tabs: 12, spaces: 9
+
+  #[dim]space flip   q close

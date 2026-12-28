@@ -1,0 +1,11 @@
+▲ 3
+
+
+  #[bold]Elevator
+
+  #[reverse]   [ 4]  notes                              #[default]
+   #[fg=colour3]●#[fg=default] [ 3]  logs
+     [ 2]  server
+     [ 1]  editor
+
+  #[dim]Enter go there   q close

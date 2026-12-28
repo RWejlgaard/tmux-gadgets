@@ -1,0 +1,11 @@
+#[fg=yellow]1 today#[fg=default]
+
+
+  #[bold]Tasks
+
+  #[reverse] #[fg=colour3]●#[fg=default] Send the invoice due:2026-12-28                                    #[default]
+   #[fg=colour8]●#[fg=default] Renew the passport due:2027-01-20
+   #[fg=colour8]●#[fg=default] Buy a new keyboard
+   #[fg=colour8]●#[fg=default] Call grandma
+
+  #[dim]Enter tick off   a add   e edit the file   q close

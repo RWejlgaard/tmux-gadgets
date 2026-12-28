@@ -1,5 +1,6 @@
 NAME="Tailscale"
 LABEL="TS:"
+CATEGORY="Network"
 ABOUT="Whether Tailscale is on, and the exit node if you use one. Red when that is offline."
 MENU="Choose an exit node, connect to machines, turn it on or off"
 NEEDS="tailscale. On Linux, let your user change it with: sudo tailscale set --operator=$USER"

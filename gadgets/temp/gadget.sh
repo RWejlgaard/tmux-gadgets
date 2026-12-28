@@ -1,5 +1,6 @@
 NAME="Temperature"
 LABEL="TEMP:"
+CATEGORY="System"
 ABOUT="Temperature of the processor."
 MENU="History and all sensors"
 MENU_SIZE=76x28

@@ -1,0 +1,12 @@
+#[fg=yellow]2 reviews#[fg=default] #[fg=red]1 failed#[fg=default]
+
+
+  #[bold]GitHub
+
+  #[dim]Waiting for your review
+  #[reverse] #[fg=colour3]●#[fg=default] example/shop                 Make the cart faster                          #[default]
+   #[fg=colour3]●#[fg=default] example/docs                 Explain how refunds work
+  #[dim]Yours, with a check that failed
+   #[fg=colour1]●#[fg=default] example/shop                 Add a dark theme
+
+  #[dim]Enter open   r check again   q close

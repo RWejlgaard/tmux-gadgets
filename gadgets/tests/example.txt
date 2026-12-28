@@ -1,0 +1,13 @@
+#[fg=red]2 failed#[fg=default]
+
+
+  #[bold]Tests
+
+  2 failed, 118 passed   #[dim]junit.xml, 3s ago
+
+  #[fg=colour1]●#[fg=default] applies a discount  (cart)
+      expected 90 < 100
+  #[fg=colour1]●#[fg=default] empties & closes  (cart)
+      timed out
+
+  #[dim]e open the file   q close

@@ -1,0 +1,10 @@
+#[fg=red]1 failed#[fg=default] #[fg=green]1 done#[fg=default] 1 running
+
+
+  #[bold]Jobs
+
+  #[reverse] #[fg=colour8]●#[fg=default] cargo                    running for 4m                            #[default]
+   #[fg=colour2]●#[fg=default] make                     finished after 33m, 3s ago
+   #[fg=colour1]●#[fg=default] pytest                   failed with 2 after 15m, 3s ago
+
+  #[dim]Enter go to it   c clear finished   q close

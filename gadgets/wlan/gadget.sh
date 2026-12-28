@@ -1,5 +1,6 @@
 NAME="Wi-Fi"
 LABEL="WLAN:"
+CATEGORY="Network"
 ABOUT="Whether Wi-Fi is on or off."
 MENU="Network selector"
 NEEDS="NetworkManager on Linux"

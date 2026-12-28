@@ -1,0 +1,21 @@
+3 of 5
+
+
+  #[bold]Bingo
+
+   Off by one    #[fg=colour0]#[bg=colour2] Out of       #[fg=default]#[bg=default]  Wrong          Turned it      npm install
+                 #[fg=colour0]#[bg=colour2] memory       #[fg=default]#[bg=default]  terminal       off and on
+
+  #[fg=colour0]#[bg=colour2] Docs         #[fg=default]#[bg=default]  Laptop at 3%  #[fg=colour0]#[bg=colour2] Todo from    #[fg=default]#[bg=default] #[fg=colour0]#[bg=colour2] Hidden       #[fg=default]#[bg=default]  Typo in
+  #[fg=colour0]#[bg=colour2] outdated     #[fg=default]#[bg=default]                #[fg=colour0]#[bg=colour2] 2019         #[fg=default]#[bg=default] #[fg=colour0]#[bg=colour2] character    #[fg=default]#[bg=default]  config
+
+   Slow Wi-Fi     Update        #[reverse]#[fg=colour0]#[bg=colour2] FREE         #[default]  Full disk      Friday
+                  required      #[reverse]#[fg=colour0]#[bg=colour2]              #[default]                 deploy
+
+   You're muted   Force push    #[fg=colour0]#[bg=colour2] Read the     #[fg=default]#[bg=default]  Time zones     Works on my
+                                #[fg=colour0]#[bg=colour2] logs twice   #[fg=default]#[bg=default]                 machine
+
+   Sudo again     Permission     Undefined     #[fg=colour0]#[bg=colour2] Merge        #[fg=default]#[bg=default]  Can you see
+                  denied                       #[fg=colour0]#[bg=colour2] conflict     #[fg=default]#[bg=default]  my screen?
+
+  #[dim]arrows move   space mark   q close

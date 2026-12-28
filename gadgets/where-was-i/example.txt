@@ -1,0 +1,10 @@
+#[fg=yellow]work:2 nvim shop#[fg=default]
+
+
+  #[bold]Where was I
+
+  #[reverse] #[fg=colour3]●#[fg=default] 1h    ago  work:2 nvim shop                     away for 1h        #[default]
+   #[fg=colour3]●#[fg=default] 9h    ago  api:1 psql api                       away for 1h
+   #[fg=colour3]●#[fg=default] 25h   ago  work:1 cargo shop                    away for 11h
+
+  #[dim]Enter go to it   q close

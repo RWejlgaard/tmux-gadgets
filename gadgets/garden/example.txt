@@ -1,0 +1,14 @@
+#[fg=colour2]♣#[fg=default]#[fg=colour2]♣#[fg=default]#[fg=colour2]♣#[fg=default]#[fg=colour3]*#[fg=default]#[fg=colour3]*#[fg=default]#[fg=colour8],#[fg=default]#[fg=colour8].#[fg=default]
+
+
+  #[bold]Garden
+
+  #[reverse] #[fg=colour2]●#[fg=default] ♣  in bloom       1h    ~/src/shop                           #[default]
+   #[fg=colour2]●#[fg=default] ♣  in bloom       25h   ~/src/api
+   #[fg=colour2]●#[fg=default] ♣  in bloom       25h   ~/src/site
+   #[fg=colour3]●#[fg=default] *  doing fine     6d    ~/src/notes
+   #[fg=colour3]●#[fg=default] *  doing fine     9d    ~/src/dotfiles
+   #[fg=colour8]●#[fg=default] ,  needs water    31d   ~/src/parser
+   #[fg=colour8]●#[fg=default] .  gone to seed   400d  ~/src/blog
+
+  #[dim]Enter open a window there   q close

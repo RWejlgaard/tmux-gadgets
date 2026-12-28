@@ -1,0 +1,9 @@
+#[fg=yellow]SCROLLED BACK 214 lines#[fg=default]
+
+
+  #[bold]Copy mode
+
+  You are looking at 214 lines ago. The program goes on, but
+  you do not see it until you leave copy mode with q.
+
+  #[dim]Enter go to the end   q close

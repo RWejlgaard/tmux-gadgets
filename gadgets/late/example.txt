@@ -1,0 +1,9 @@
+#[fg=colour208]GO TO BED#[fg=default]
+
+
+  #[bold]Bedtime
+
+  You wanted to be in bed 47m ago.
+  If you sleep now, you get #[bold]6h 13m#[default].
+
+  #[dim]q close

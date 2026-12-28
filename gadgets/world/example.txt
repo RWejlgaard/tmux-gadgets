@@ -1,0 +1,10 @@
+#[fg=green]Kim 10:12#[fg=default]  #[fg=default]New York 20:12#[fg=default]  #[fg=colour8]Lagos 02:12#[fg=default]
+
+
+  #[bold]Colleagues
+
+  #[reverse] #[fg=colour2]●#[fg=default] Kim                  Tue 10:12   probably at work  #[default]
+     New York             Mon 20:12   probably awake
+   #[fg=colour8]●#[fg=default] Lagos                Tue 02:12   probably asleep
+
+  #[dim]q close

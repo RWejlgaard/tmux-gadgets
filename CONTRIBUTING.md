@@ -7,10 +7,11 @@ to know about it: the settings find it by themselves.
 ./dev new weather       # start from the template
 ./dev status weather    # print what it shows on the status bar
 ./dev menu weather      # try its menu in this terminal
+./dev example weather   # make its example for the gallery
 ./dev check weather     # look for mistakes
 ```
 
-Then turn it on in the settings: `prefix + g`, End, Enter. New gadgets are off
+Then turn it on in the gallery: `prefix + g`, End, Enter, `a`. New gadgets are off
 until someone does that.
 
 If the plugin is installed with TPM, work in your own clone and load that one, with
@@ -42,14 +43,15 @@ gadget_status() {
 
 `gadget_status` prints one line for the status bar, which shows after the label. Print nothing to hide the
 gadget, for example when the hardware isn't there. It runs every few seconds, one
-gadget after the other, so it has to be quick: get anything slow in the background
-and show the last result.
+gadget after the other, so it has to be quick: put anything slow in a function and call
+that with `cached`.
 
 | Variable | |
 | --- | --- |
 | `NAME` | Name in the settings and menus |
 | `LABEL` | Text in front of the status, like `CPU:`. Leave it out for a gadget that speaks for itself, like the clock |
 | `ABOUT` | What it shows, in a sentence |
+| `CATEGORY` | Where it is in the gallery: `System`, `Hardware`, `Network`, `Tmux`, `Development`, `Media`, `Time`, `Fun` or `Other` |
 | `MENU` | What its menu is for, if it has one |
 | `MENU_SIZE` | Size of the menu in columns and rows, `76x26` by default |
 | `NEEDS` | Tools it can't do without |
@@ -78,6 +80,7 @@ You don't have to do anything for the label: every gadget has a setting for it, 
 | `paint <colour> <text>` | Text in a tmux colour |
 | `level <value>` | Prints `green`, `yellow` or `red`, going by settings called `warn` and `crit`. Low values are the bad ones if `crit` is lower than `warn` |
 | `record <number>` | Adds to the history for the graph |
+| `cached <seconds> <function>` | Prints what the function printed last time, and runs it again in the background when that is longer ago |
 | `plain <text>` | Makes text from elsewhere safe to show |
 
 Use `plain` for anything you don't control, like the name of a song or a network.
@@ -125,10 +128,61 @@ seconds. `on_key` and `on_click` are optional. `ui_loop` takes care of the rest,
 such as closing with `q` and Escape. The names of the keys are in `lib/ui.sh`, and
 `gadgets/clock` uses all of it.
 
+### A list
+
+For a list to choose from, `list_menu` takes care of the selection, scrolling and the
+mouse:
+
+```bash
+items() {
+    # <id> <tab> <number of a colour, for a dot> <tab> <text>
+    printf 'web\t2\tWeb server\n'
+    printf 'db\t1\tDatabase\n'
+}
+
+on_choose() {
+    act "Restarting $1..." restart_it "$1"
+}
+
+list_menu
+```
+
+`act` shows the text while the command runs, and the error if it fails. There are also
+`confirm`, for before something that can't be undone, and `in_window`, for a command
+that needs a window. If `items` uses `cached`, put the name of that function in
+`LIST_CHECK`, so that the menu says when it's still checking. See `lib/list.sh`, and
+`gadgets/containers` for an example.
+
+`lib/system.sh` has what several gadgets need, such as sizes and dates that work on every
+system, the ports that are open, and what runs in each pane. Load it at the top of your
+`gadget.sh` with `. "$ROOT/lib/system.sh"`.
+
+For gadgets that are only for fun there is `lib/fun.sh`, which loads that one too. `pick`
+chooses something from a list, `value_of cpu` is what another gadget shows, and `show_page`
+is a menu that shows what your function `page` prints. See `gadgets/excuse` for an example.
+
 ### open.sh
 
 With an `open.sh` instead of a `menu.sh` nothing is opened for you. Use it for a
 menu made by tmux itself, with `show_menu`, like `gadgets/wlan` does.
+
+## example.txt
+
+What the gallery shows, for people who don't have the gadget yet. The first line is what
+`gadget_status` prints, then comes an empty line, and then what's in the menu. It's plain
+text with the [styles of tmux](https://man.openbsd.org/tmux.1#STYLES):
+
+```
+#[fg=yellow]3 WAITING#[fg=default]
+
+  #[bold]Sessions
+```
+
+`./dev example weather` makes one from what the gadget shows on your computer right now.
+Everyone can see it, so replace anything private, like the names of your networks and
+servers. Pick a moment when the gadget has something interesting to show, or make that up.
+
+With an `open.sh`, the first line of the menu is its title, and `---` is a separator.
 
 ## Before you open a pull request
 

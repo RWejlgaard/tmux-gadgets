@@ -1,0 +1,13 @@
+#[fg=green]3000 5173 8000#[fg=default]
+
+
+  #[bold]Ports
+
+  #[reverse] #[fg=colour8]●#[fg=default] 22     (another user)                  everyone              #[default]
+   #[fg=colour8]●#[fg=default] 631    (another user)                  this computer
+   #[fg=colour2]●#[fg=default] 3000   node                   4121     everyone
+   #[fg=colour2]●#[fg=default] 5173   vite                   4388     this computer
+   #[fg=colour2]●#[fg=default] 8000   python3                5120     everyone
+   #[fg=colour2]●#[fg=default] 41873  code                   2210     this computer
+
+  #[dim]Enter open in browser   x stop   q close

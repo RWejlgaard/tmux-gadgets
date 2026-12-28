@@ -1,4 +1,5 @@
 NAME="Clock"
+CATEGORY="Time"
 ABOUT="The time, in the format of strftime(3)."
 MENU="Calendar with week numbers"
 MENU_SIZE=42x17

@@ -1,0 +1,22 @@
+★ 8/32
+
+
+  #[bold]Achievements
+
+  #[reverse] #[fg=colour3]●#[fg=default] ★ Hello, world           Turned this on                     2026-11-02 #[default]
+   #[fg=colour3]●#[fg=default] ★ Hoarder                10 windows at once                 2026-11-04
+   #[fg=colour3]●#[fg=default] ★ Tunnel vision          Zoomed in on a pane                2026-11-09
+   #[fg=colour3]●#[fg=default] ★ Night owl              Here between 2 and 4 at night      2026-11-09
+   #[fg=colour3]●#[fg=default] ★ Full steam             The processor at 100%              2026-11-12
+   #[fg=colour3]●#[fg=default] ★ Settled in             On for a week                      2026-11-20
+   #[fg=colour3]●#[fg=default] ★ Headless               In a detached HEAD                 2026-12-01
+   #[fg=colour3]●#[fg=default] ★ Trapped                vim open in 4 panes                2026-12-14
+   #[fg=colour8]●#[fg=default] ☆ Dragon                 25 windows at once
+   #[fg=colour8]●#[fg=default] ☆ Many lives             5 sessions at once
+   #[fg=colour8]●#[fg=default] ☆ Mosaic                 6 panes in one window
+   #[fg=colour8]●#[fg=default] ☆ Choirmaster            Typed in several panes at once
+   #[fg=colour8]●#[fg=default] ☆ Magpie                 Copied 20 things
+   #[fg=colour8]●#[fg=default] ☆ Archaeologist          Scrolled back 1,000 lines
+   #[fg=colour8]●#[fg=default] ☆ Christmas tree         15 gadgets on the status bar
+
+  #[dim]q close

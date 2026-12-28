@@ -1,0 +1,16 @@
+Deer shed their antlers
+
+
+  #[bold]Season
+
+  #[dim] 17 Dec   Salmon swim upstream
+  #[dim] 22 Dec   Self-heal sprouts
+  #[reverse] 27 Dec   Deer shed their antlers                 #[default]
+   1 Jan    Wheat sprouts under snow
+   5 Jan    Parsley flourishes
+   10 Jan   Springs thaw
+   15 Jan   Pheasants start to call
+   20 Jan   Butterburs bud
+   25 Jan   Ice thickens on streams
+
+  #[dim]q close

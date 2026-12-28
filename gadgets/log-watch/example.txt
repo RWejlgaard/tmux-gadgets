@@ -1,0 +1,23 @@
+#[fg=yellow]3 in 5m#[fg=default]
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                                             Log watch#[default]
+
+  #[dim]     14 │
+  #[dim]        │#[default]                                             #[fg=colour1]▅▅▅▅▅
+  #[dim]        │#[default]                                            #[fg=colour1]▇█████
+  #[dim]        │#[default]                                            #[fg=colour1]██████
+  #[dim]      6 │#[default]                                            #[fg=colour1]██████
+  #[dim]        │#[default]                                            #[fg=colour1]██████
+  #[dim]        │#[default]              #[fg=colour3]▄▅▅▅▅▅                        #[fg=colour1]██████
+  #[dim]      0 │#[default]#[fg=colour2]▁▁▁▁▁▁▁▁▁▁▁▁▁▁#[fg=colour3]██████#[fg=colour2]▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁#[fg=colour1]██████#[fg=colour3]▅#[fg=colour2]▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+  #[dim]        └───────────────────────────────────────────────────────────────────────────
+#[dim]           -1h                                                                     now
+
+  now #[bold]0#[default]   avg #[bold]1#[default]   min #[bold]0#[default]   max #[bold]12
+
+  2026-12-28 10:01 ERROR payment 1 timed out
+  2026-12-28 10:02 ERROR payment 2 timed out
+  2026-12-28 10:03 ERROR payment 3 timed out
+
+  #[dim]o open the file   ←→ or click to change period   q close

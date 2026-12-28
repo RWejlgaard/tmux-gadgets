@@ -1,0 +1,9 @@
+#[fg=red]3000 node +1#[fg=default]
+
+
+  #[bold]New ports
+
+  #[reverse] #[fg=colour1]●#[fg=default] 3000   node                     everyone                         #[default]
+   #[fg=colour1]●#[fg=default] 8000   python3                  everyone
+
+  #[dim]Enter approve   a approve all   x stop   q close

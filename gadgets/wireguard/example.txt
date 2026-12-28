@@ -1,0 +1,9 @@
+#[fg=green]office#[fg=default]
+
+
+  #[bold]VPN
+
+  #[reverse] #[fg=colour2]●#[fg=default] office                               up            #[default]
+   #[fg=colour8]●#[fg=default] home: lab                            down
+
+  #[dim]Enter turn on or off   q close

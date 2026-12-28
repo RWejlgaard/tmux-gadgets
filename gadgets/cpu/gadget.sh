@@ -1,5 +1,6 @@
 NAME="CPU"
 LABEL="CPU:"
+CATEGORY="System"
 ABOUT="How busy the processor is."
 MENU="History, load and top processes"
 MENU_SIZE=76x30

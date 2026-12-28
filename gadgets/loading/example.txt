@@ -1,0 +1,14 @@
+▓▓▓▓▓▓▓▓▓░ 99%
+
+
+  #[bold]Loading
+
+  #[fg=colour2]✓#[fg=default] Sorting the random numbers
+  #[fg=colour2]✓#[fg=default] Warming up the cache
+  #[fg=colour2]✓#[fg=default] Rounding the corners
+  #[fg=colour2]✓#[fg=default] Waiting for the other thread
+  / Reticulating splines...
+
+  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99%
+
+  #[dim]q close

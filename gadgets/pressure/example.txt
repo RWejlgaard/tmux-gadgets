@@ -1,0 +1,23 @@
+#[fg=yellow]mem 34%#[fg=default]
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                                Pressure#[default]
+
+  #[dim]   100% │
+  #[dim]        │
+  #[dim]        │
+  #[dim]        │
+  #[dim]    44% │
+  #[dim]        │#[default]                                    #[fg=colour3]▇▇▆▆▆
+  #[dim]        │#[default]                                   #[fg=colour3]▆█████▂
+  #[dim]     0% │#[default]#[fg=colour2]▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂#[fg=colour3]███████#[fg=colour2]▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]3%#[default]   avg #[bold]6%#[default]   min #[bold]2%#[default]   max #[bold]36%
+
+  #[dim]Waiting for         10s         1m         5m
+  cpu                3.1%       2.4%       1.9%
+  memory            34.2%      21.7%       8.3%
+
+  #[dim]←→ or click to change period   q close

@@ -1,0 +1,11 @@
+#[fg=white,bg=red,bold] TYPING IN 4 PANES #[fg=default,bg=default,nobold]
+
+
+  #[bold]Synchronized panes
+
+  #[reverse] #[fg=colour1]●#[fg=default] bash                 ~/shop                              #[default]
+   #[fg=colour1]●#[fg=default] bash                 ~/api
+   #[fg=colour1]●#[fg=default] ssh                  ~
+   #[fg=colour1]●#[fg=default] bash                 ~
+
+  #[dim]Enter turn it off   q close

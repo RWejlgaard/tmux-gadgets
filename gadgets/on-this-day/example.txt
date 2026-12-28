@@ -1,0 +1,10 @@
+2019: "fix fix fix"
+
+
+  #[bold]On this day
+
+  #[reverse] #[fg=colour3]●#[fg=default] 2019   fix fix fix                                                 #[default]
+   #[fg=colour3]●#[fg=default] 2023   Try it without the cache
+   #[fg=colour3]●#[fg=default] 2024   Put the cache back
+
+  #[dim]q close

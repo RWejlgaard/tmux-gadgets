@@ -1,0 +1,9 @@
+DK
+
+
+  #[bold]Keyboard layout
+
+  #[reverse] #[fg=colour2]●#[fg=default] DK                                                 #[default]
+     US
+
+  #[dim]Enter use it   q close

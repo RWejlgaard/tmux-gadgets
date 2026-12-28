@@ -1,0 +1,10 @@
+HOLIDAY: 41 days
+
+
+  #[bold]Countdown
+
+  #[reverse] #[fg=colour2]●#[fg=default] holiday                Sun 7 Feb    41 days          #[default]
+   #[fg=colour2]●#[fg=default] concert                Sun 25 Apr   118 days
+   #[fg=colour2]●#[fg=default] Kim visits             Mon 19 Jul   203 days
+
+  #[dim]q close

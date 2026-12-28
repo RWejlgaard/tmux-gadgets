@@ -1,0 +1,13 @@
+♪ your call is important ♪
+
+
+  #[bold]Hold music
+
+  ♪ please stay on the line ♪
+
+  You are number 1 in the queue. terraform has been
+  busy for 25m.
+
+  #[dim]For other options, press Ctrl-C.
+
+  #[dim]q close

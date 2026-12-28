@@ -1,0 +1,15 @@
+(o_o)
+
+
+  #[bold]Staring contest
+
+      .-----------.
+     /             \
+    |   (O)   (O)   |
+    |       _       |
+     \             /
+      `-----------´
+
+  #[bold]3#[default]   Don't blink.
+
+  #[dim]space I blinked   q close

@@ -1,0 +1,13 @@
+10^100 years
+
+
+  #[bold]Heat death
+
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 0%
+
+  The universe is 13,800,000,000 years old.
+  That leaves 10^100 years, after taking those off.
+
+  #[dim]Last changed: never. Next change: also never.
+
+  #[dim]q close

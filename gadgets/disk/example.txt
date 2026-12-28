@@ -1,0 +1,23 @@
+#[fg=green]62%#[fg=default]
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                                    Disk#[default]
+
+  #[dim] 290.5G │#[default]                                                        #[fg=colour4]▁▂▂▃
+  #[dim]        │#[default]                                        #[fg=colour4]▁▁▂▂▃▃▄▄▅▅▆▆▇▇██████
+  #[dim]        │#[default]                                   #[fg=colour4]▄▇▇██████████████████████
+  #[dim]        │#[default]                                   #[fg=colour4]█████████████████████████
+  #[dim] 287.2G │#[default]                                   #[fg=colour4]█████████████████████████
+  #[dim]        │#[default]                      #[fg=colour4]▁▁▂▃▃▄▅▅▆▆▇▇██████████████████████████
+  #[dim]        │#[default]      #[fg=colour4]▁▁▂▂▃▃▄▄▅▅▆▆▇▇████████████████████████████████████████
+  #[dim] 284.6G │#[default]#[fg=colour4]▅▆▆▇████████████████████████████████████████████████████████
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]290.0G#[default]   avg #[bold]287.4G#[default]   min #[bold]285.1G#[default]   max #[bold]290.0G
+
+  /                    #[fg=colour2]████████████░░░░░░░░#[fg=default]  62%  #[dim]176.5G free of 464.4G
+  /boot                #[fg=colour2]████░░░░░░░░░░░░░░░░#[fg=default]  19%  #[dim]0.8G free of 1.0G
+  /media/photos        #[fg=colour3]█████████████████░░░#[fg=default]  85%  #[dim]4.3G free of 28.6G
+
+  #[dim]←→ or click to change period   q close

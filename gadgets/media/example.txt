@@ -1,0 +1,9 @@
+▶ Night Drive - The Examples
+
+
+  #[bold]Night Drive
+  The Examples
+
+  #[dim]Playing
+
+  #[dim]space pause   n next   p previous   ←→ 10 seconds   q close

@@ -1,0 +1,10 @@
+#[fg=yellow]3 repos#[fg=default]
+
+
+  #[bold]Unpushed work
+
+  #[reverse] #[fg=colour3]●#[fg=default] no remote, 4 changed       ~/shop                                      #[default]
+   #[fg=colour3]●#[fg=default] 1 commit                   ~/src/blog
+   #[fg=colour3]●#[fg=default] no remote                  ~/src/game
+
+  #[dim]Enter open a window there   r check again   q close

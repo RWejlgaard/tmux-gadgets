@@ -1,0 +1,21 @@
+#[fg=yellow]12/47 rust#[fg=default]
+
+
+  #[bold]In progress#[default]
+
+  Currently merging 12 out of 47
+
+  * dev-lang/rust-1.93.0
+
+        current merge time: 14 minutes and 21 seconds.
+        ETA: 22 minutes and 5 seconds.
+
+  #[bold]Recently finished#[default]
+
+    0m 41s  net-misc/curl-8.18.0
+    3m 08s  app-editors/neovim-0.12.1
+    1m 12s  dev-libs/libxml2-2.15.1
+    6m 55s  dev-lang/python-3.14.2
+   18m 37s  www-client/firefox-147.0
+
+  #[dim]q close#[default]

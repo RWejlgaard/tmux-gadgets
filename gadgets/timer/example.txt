@@ -1,0 +1,12 @@
+#[fg=yellow]18:28#[fg=default]
+
+
+  #[bold]Timer
+
+  Work   #[bold]18:25
+
+  ███████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+  #[dim]Work is 25 minutes, a break 5
+
+  #[dim]w work   b break   m minutes   space pause   x stop   q close

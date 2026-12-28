@@ -1,0 +1,24 @@
+#[fg=green]23ms#[fg=default]
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                                     DNS#[default]
+
+  #[dim]  491ms │
+  #[dim]        │#[default]                             #[fg=colour3]▇
+  #[dim]        │#[default]                             #[fg=colour3]█
+  #[dim]        │#[default]                             #[fg=colour3]█
+  #[dim]  215ms │#[default]                             #[fg=colour3]█
+  #[dim]        │#[default]                             #[fg=colour3]█
+  #[dim]        │#[default]                             #[fg=colour3]█#[fg=colour2]▄
+  #[dim]    0ms │#[default]#[fg=colour2]▃▄▄▄▄▄▄▃▃▃▃▃▃▂▂▃▃▃▃▃▃▄▄▄▄▄▄▃▃#[fg=colour3]█#[fg=colour2]█▃▂▂▂▃▃▃▃▄▄▄▄▄▄▄▃▃▃▃▃▂▂▂▃▃▃▃▃▄▄
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]29ms#[default]   avg #[bold]32ms#[default]   min #[bold]16ms#[default]   max #[bold]425ms
+
+  Your own                     23 ms
+  1.1.1.1                      11 ms
+  8.8.8.8                      14 ms
+  9.9.9.9                      18 ms
+
+  #[dim]←→ or click to change period   q close

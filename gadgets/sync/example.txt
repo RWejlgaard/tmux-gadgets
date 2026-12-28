@@ -1,0 +1,11 @@
+#[fg=red]2 conflicts#[fg=default]
+
+
+  #[bold]Syncthing
+
+  97% is synced, 114M left
+
+  #[reverse] #[fg=colour1]●#[fg=default] ~/Notes/recipes.sync-conflict-20261224-201500-ABCDEFG.md                   #[default]
+   #[fg=colour1]●#[fg=default] ~/Notes/todo.sync-conflict-20261220-101112-ABCDEFG.md
+
+  #[dim]Enter open a window there   r check again   q close

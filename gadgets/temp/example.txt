@@ -1,0 +1,23 @@
+#[fg=green]48°C#[fg=default]
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                             Temperature#[default]
+
+  #[dim]  100°C │
+  #[dim]        │
+  #[dim]        │#[default]                                 #[fg=colour3]▁▁▁▂▂▂▃▃
+  #[dim]        │#[default]      #[fg=colour2]▁▁▁▁▁▁                    #[fg=colour3]█████████        #[fg=colour2]▁▁▁▁▁
+  #[dim]   44°C │#[default]#[fg=colour2]▆▇▇████████████▇▇▆▆▅▅▅▄▄▄▃▃▂▂▂▂▂#[fg=colour3]█████████#[fg=colour2]▇▆▇▇▇███████████▇▇▇
+  #[dim]        │#[default]#[fg=colour2]████████████████████████████████#[fg=colour3]█████████#[fg=colour2]███████████████████
+  #[dim]        │#[default]#[fg=colour2]████████████████████████████████#[fg=colour3]█████████#[fg=colour2]███████████████████
+  #[dim]    0°C │#[default]#[fg=colour2]████████████████████████████████#[fg=colour3]█████████#[fg=colour2]███████████████████
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]48°C#[default]   avg #[bold]50°C#[default]   min #[bold]41°C#[default]   max #[bold]68°C
+
+  k10temp-pci-00c3                 Tctl           48.0°C
+  nvme-pci-0100                    Composite      36.9°C
+  fan-isa-0000                     fan1           1840 RPM
+
+  #[dim]←→ or click to change period   q close

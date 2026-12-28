@@ -1,0 +1,12 @@
+#[fg=red]2h 4m ago#[fg=default]
+
+
+  #[bold]Last break
+
+  10:32 to 12:37  █████████ 2h 4m
+  #[dim]                15m break
+  09:17 to 10:17  █████ 1h 0m
+  #[dim]                15m break
+  08:02 to 09:02  █████ 1h 0m
+
+  #[dim]q close

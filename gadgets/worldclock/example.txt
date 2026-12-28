@@ -1,0 +1,14 @@
+New York 04:14
+
+
+  #[bold]World clock#[default]   #[dim]Now
+
+  Here            #[bold]09:15#[default] Mon  #[fg=colour0]#[bg=colour8]00  02  04  06#[bg=colour3]  08#[bold]#[fg=default]#[bg=default]09#[default]#[fg=colour0]#[bg=colour2]10  12  14  16#[bg=colour3]  18  20  22
+
+  New York        #[bold]04:15#[default] Mon  #[fg=colour0]#[bg=colour3]  20  22#[bg=colour8]  00  02  #[bold]#[fg=default]#[bg=default]04#[default]#[fg=colour0]#[bg=colour8]  06#[bg=colour3]  08#[bg=colour2]  10  12  14  16#[bg=colour3]  18
+
+  Copenhagen      #[bold]10:15#[default] Mon  #[fg=colour0]#[bg=colour8]  02  04  06#[bg=colour3]  08#[bg=colour2]  #[bold]#[fg=default]#[bg=default]10#[default]#[fg=colour0]#[bg=colour2]  12  14  16#[bg=colour3]  18  20  22#[bg=colour8]  00
+
+  Tokyo           #[bold]18:15#[default] Mon  #[fg=colour0]#[bg=colour2]  10  12  14  16#[bg=colour3]  #[bold]#[fg=default]#[bg=default]18#[default]#[fg=colour0]#[bg=colour3]  20  22#[bg=colour8]  00  02  04  06#[bg=colour3]  08
+
+  #[dim]←→ hour   ↑↓ 15 minutes   t now   q close

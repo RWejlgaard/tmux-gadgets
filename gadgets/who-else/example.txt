@@ -1,0 +1,9 @@
+#[fg=yellow]kim, alex#[fg=default]
+
+
+  #[bold]Who else
+
+  #[reverse] #[fg=colour3]●#[fg=default] kim            192.0.2.14                 2026-12-28 09:14   #[default]
+   #[fg=colour3]●#[fg=default] alex           pts/4                      2026-12-27 18:40
+
+  #[dim]q close

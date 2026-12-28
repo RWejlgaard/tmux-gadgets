@@ -1,0 +1,12 @@
+#[fg=default]128 jobs#[fg=default]
+
+
+  #[bold]printf '128 jobs\n\nemail      96\nthumbnails 31\nreports     1\n'
+
+  128 jobs
+
+  email      96
+  thumbnails 31
+  reports     1
+
+  #[dim]r run again   q close

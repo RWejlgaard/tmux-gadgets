@@ -1,0 +1,9 @@
+#[fg=red]node 98%, 14m#[fg=default]
+
+
+  #[bold]Runaway programs
+
+  #[reverse] #[fg=colour1]●#[fg=default] node                            98%  for 14m   process 4242  #[default]
+   #[fg=colour1]●#[fg=default] indexer                         86%  for 6m    process 977
+
+  #[dim]x stop   q close

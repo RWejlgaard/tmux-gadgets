@@ -1,0 +1,11 @@
+#[fg=green]ON#[fg=default]
+
+
+  #[bold]Bluetooth
+
+  #[reverse]  Power                              [ ON  ]
+  #[dim]  Connect paired device
+  #[dim]  Disconnect device
+  #[dim]  Scan & pair new device
+
+  #[dim]↑↓ navigate   Enter select   q back

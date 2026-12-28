@@ -1,0 +1,10 @@
+#[fg=yellow]17:12 in 14m#[fg=default]
+
+
+  #[bold]Commute
+
+  #[reverse] #[fg=colour8]●#[fg=default] 07:42   gone                                       #[default]
+   #[fg=colour2]●#[fg=default] 17:12   in 14m
+   #[fg=colour2]●#[fg=default] 17:42   in 44m
+
+  #[dim]q close

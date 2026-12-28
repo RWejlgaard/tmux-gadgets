@@ -52,6 +52,79 @@ record() {
     fi
 }
 
+# cached <seconds> <function> [argument...]: prints what the function printed last time,
+# and runs it again in the background if that was longer ago or if the arguments have
+# changed. For everything that is too slow to wait for. If the function fails, the last
+# result stays, and it's tried again after a minute at most.
+cached() {
+    local seconds=$1 file="$STATE_DIR/cache/$GADGET.$2" now header="" key
+    shift
+    key="$*"
+    key=${key//$'\n'/ }
+    [ -d "$STATE_DIR/cache" ] || mkdir -p "$STATE_DIR/cache" || return
+    now=$(date +%s)
+    { IFS= read -r header < "$file"; } 2>/dev/null
+    # The first line is when it has to run again, and what for
+    if [ -z "$header" ] || [ "${header#* }" != "$key" ] ||
+        [ "$now" -ge "${header%% *}" ] || [ $((${header%% *} - now)) -gt "$seconds" ]; then
+        if [ -n "$CACHE_WAIT" ]; then
+            update_cache "$file" "$seconds" "$key" "$@"
+        else
+            # Whoever reads our output would otherwise wait for it too
+            update_cache "$file" "$seconds" "$key" "$@" </dev/null >/dev/null 2>&1 &
+        fi
+    fi
+    tail -n +2 "$file" 2>/dev/null
+}
+
+# recheck <seconds> <function> [argument...]: has cached run it again now
+recheck() {
+    local file="$STATE_DIR/cache/$GADGET.$2" output
+    output=$(tail -n +2 "$file" 2>/dev/null)
+    printf '%s\n' "0 " ${output:+"$output"} 2>/dev/null > "$file"
+    cached "$@" >/dev/null
+}
+
+# checking <function>: whether cached is running it right now, or is about to
+checking() {
+    local file="$STATE_DIR/cache/$GADGET.$1" header=""
+    { IFS= read -r header < "$file"; } 2>/dev/null
+    [ -z "$header" ] || [ "${header%% *}" = 0 ] || lock_held "$file.lock"
+}
+
+# lock_held <folder>: whether the process that made it still runs. After 10 minutes it
+# must be stuck.
+lock_held() {
+    local pid="" started=""
+    [ -d "$1" ] || return 1
+    { read -r pid started < "$1/owner"; } 2>/dev/null
+    # Made just now, unless whatever made it was stopped right then
+    [ -n "$started" ] || { [ -z "$(find "$1" -prune -mmin +1 2>/dev/null)" ]; return; }
+    kill -0 "$pid" 2>/dev/null && [ $(($(date +%s) - started)) -lt 600 ]
+}
+
+# update_cache <file> <seconds> <key> <function> [argument...], for cached
+update_cache() {
+    local file=$1 seconds=$2 key=$3 lock="$1.lock" output
+    shift 3
+    # Go on when the menu that started this is closed
+    trap '' HUP
+    if ! mkdir "$lock" 2>/dev/null; then
+        lock_held "$lock" && return
+        mkdir -p "$lock"
+    fi
+    # $$ isn't the process in the background, and bash 3.2 has no BASHPID
+    # shellcheck disable=SC2016 # it's for the other shell
+    echo "$(exec sh -c 'echo "$PPID"') $(date +%s)" > "$lock/owner"
+    if ! output=$("$@" 2>/dev/null); then
+        output=$(tail -n +2 "$file" 2>/dev/null)
+        [ "$seconds" -gt 60 ] && seconds=60
+    fi
+    printf '%s\n' "$(($(date +%s) + seconds)) $key" ${output:+"$output"} > "$file.new" &&
+        mv "$file.new" "$file"
+    rm -rf "$lock"
+}
+
 # plain <text>: makes text from elsewhere, like the name of a song or a network,
 # safe to show. tmux would run a command in it that is written as #(command).
 plain() {
@@ -116,7 +189,7 @@ load_gadget() {
     local line entry key rest
     find_gadget "$1" || return 1
     GADGET=$1
-    NAME=$1 LABEL="" ABOUT="" MENU="" MENU_SIZE=76x26 NEEDS="" SETTINGS=()
+    NAME=$1 LABEL="" CATEGORY=Other ABOUT="" MENU="" MENU_SIZE=76x26 NEEDS="" SETTINGS=()
     # shellcheck source=/dev/null
     . "$GADGET_DIR/gadget.sh" || return 1
     # Every gadget has this one, see status_text
@@ -140,6 +213,7 @@ load_gadget() {
 #   GADGETS   names of gadgets, and folders as "[Name" or just "["
 #   ENABLED   1 or 0
 #   INSIDE    1 for gadgets in the folder that comes before them, otherwise 0
+# and LISTED to how many of them the config mentions.
 #
 # The config has a gadget per line, commented out if it's disabled. The ones between
 # [Name] and [/] are in a folder. Gadgets it doesn't mention go last and are off.
@@ -164,6 +238,7 @@ load_gadgets() {
             add_item "$name" "$line" "$inside"
         fi
     done < "$config"
+    LISTED=${#GADGETS[@]}
     for path in "$CONFIG_DIR"/gadgets/*/gadget.sh "$ROOT"/gadgets/*/gadget.sh; do
         [ -f "$path" ] || continue
         name=${path%/gadget.sh} name=${name##*/}

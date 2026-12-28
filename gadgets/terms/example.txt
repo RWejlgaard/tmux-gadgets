@@ -1,0 +1,17 @@
+#[fg=yellow]unread#[fg=default]
+
+
+  #[bold]Terms
+
+  Version 2026.12.28
+
+  1. Tabs open for 30 days become the property of the browser.
+  2. Any likeness to a working program is a coincidence.
+  3. Vim may be left at any time, by those who know how.
+  4. By scrolling up you waive the right not to know.
+  5. Commands typed in anger can not be undone.
+  6. Pasting is at your own risk, as is the clipboard.
+
+  Do you accept?
+
+  #[dim]a accept   d decline   q close

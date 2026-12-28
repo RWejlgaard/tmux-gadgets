@@ -1,0 +1,16 @@
+#[fg=colour208](((^^^)))#[fg=default]
+
+                      #[fg=colour52].....#[fg=colour124]^#[fg=colour88]:::#[fg=colour52]. . .
+                 #[fg=colour52]. ...#[fg=colour88]::#[fg=colour52]..#[fg=colour88]:#[fg=colour124]^^#[fg=colour88]:#[fg=colour124]^#[fg=colour88]:#[fg=colour52].#[fg=colour88]:#[fg=colour52].#[fg=colour88]:
+               #[fg=colour52]. ..#[fg=colour88]:::::#[fg=colour124]^#[fg=colour88]::#[fg=colour124]^^^^^#[fg=colour88]:::::
+              #[fg=colour52].#[fg=colour88]::#[fg=colour52].#[fg=colour88]:#[fg=colour124]^^^#[fg=colour88]:#[fg=colour124]^^^^^#[fg=colour160]****#[fg=colour124]^#[fg=colour160]*#[fg=colour124]^^#[fg=colour88]::
+              #[fg=colour52].#[fg=colour124]^#[fg=colour160]*#[fg=colour88]::#[fg=colour124]^#[fg=colour160]*#[fg=colour124]^#[fg=colour160]******#[fg=colour202]xxx#[fg=colour160]**#[fg=colour124]^#[fg=colour160]*#[fg=colour124]^^#[fg=colour88]:#[fg=colour52].
+             #[fg=colour52].#[fg=colour88]:#[fg=colour160]**#[fg=colour124]^^^#[fg=colour160]*#[fg=colour202]x#[fg=colour160]***#[fg=colour202]xxx#[fg=colour160]*#[fg=colour208]s#[fg=colour160]*#[fg=colour202]xxxxx#[fg=colour160]*#[fg=colour124]^#[fg=colour88]:
+             #[fg=colour88]:#[fg=colour124]^#[fg=colour160]****#[fg=colour202]xx#[fg=colour208]s#[fg=colour202]xxxx#[fg=colour208]ss#[fg=colour202]x#[fg=colour208]ss#[fg=colour202]xxx#[fg=colour208]s#[fg=colour202]x#[fg=colour160]**#[fg=colour88]:#[fg=colour52].
+             #[fg=colour88]:#[fg=colour160]**#[fg=colour202]x#[fg=colour208]s#[fg=colour202]xx#[fg=colour208]ss#[fg=colour214]S#[fg=colour208]ss#[fg=colour202]x#[fg=colour208]ss#[fg=colour214]SSS#[fg=colour208]ssssss#[fg=colour202]x#[fg=colour124]^#[fg=colour52].
+            #[fg=colour52].#[fg=colour124]^#[fg=colour202]x#[fg=colour208]s#[fg=colour214]SS#[fg=colour202]x#[fg=colour208]s#[fg=colour214]S#[fg=colour220]##[fg=colour214]SS#[fg=colour208]ss#[fg=colour214]SSSS#[fg=colour220]##[fg=colour214]SS#[fg=colour208]s#[fg=colour214]SSS#[fg=colour208]s#[fg=colour124]^#[fg=colour52].
+            #[fg=colour52].#[fg=colour202]x#[fg=colour208]s#[fg=colour214]S#[fg=colour220]###[fg=colour208]s#[fg=colour214]S#[fg=colour220]###[fg=colour214]SS#[fg=colour220]##[fg=colour214]SSS#[fg=colour220]##[fg=colour214]S#[fg=colour220]###[fg=colour214]S#[fg=colour220]##[fg=colour214]S#[fg=colour220]###[fg=colour214]S#[fg=colour202]x#[fg=colour52].
+            #[fg=colour52].#[fg=colour208]s#[fg=colour220]###[fg=colour226]$#[fg=colour220]##[fg=colour214]S#[fg=colour220]##[fg=colour226]$#[fg=colour230]@#[fg=colour226]$#[fg=colour220]########[fg=colour226]$#[fg=colour220]###[fg=colour226]$#[fg=colour220]###[fg=colour226]$$#[fg=colour214]S#[fg=colour52].
+             #[fg=colour94]=(@)====(@)=====(@)====
+
+  #[dim]w put a log on it   q close

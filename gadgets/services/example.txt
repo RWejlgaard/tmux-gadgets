@@ -1,0 +1,9 @@
+#[fg=red]2#[fg=default]
+
+
+  #[bold]Services
+
+  #[reverse] #[fg=colour1]●#[fg=default] backup.service                                         system          #[default]
+   #[fg=colour1]●#[fg=default] sync-notes.service                                     user
+
+  #[dim]Enter log   r start again   c clear   q close

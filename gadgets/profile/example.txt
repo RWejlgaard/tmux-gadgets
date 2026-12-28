@@ -1,0 +1,16 @@
+AWS: #[fg=red]production#[fg=default]  GCP: #[fg=green]my-blog#[fg=default]
+
+
+  #[bold]Cloud account
+
+  #[dim]For AWS this opens a new window, the others change everywhere.
+
+  #[dim]AWS
+  #[reverse]   default                                                      #[default]
+   #[fg=colour1]●#[fg=default] production
+     staging
+  #[dim]GCP
+   #[fg=colour2]●#[fg=default] my-blog (personal)
+     shop-prod (work)
+
+  #[dim]Enter use it   q close

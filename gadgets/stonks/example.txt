@@ -1,0 +1,14 @@
+CPU #[fg=green]▲ 4.2%#[fg=default]  RAM #[fg=red]▼ 0.8%#[fg=default]
+
+
+  #[bold]Ticker
+
+  #[dim]            Now   Change        Low   High   Advice
+  CPU          18   #[fg=colour2]▲ 4.2#[fg=default]           3     61   Buy
+  RAM          48   #[fg=colour1]▼ 0.8#[fg=default]          44     57   Sell
+  TEMP         54   = 0.0          49     71   Hold
+
+  #[dim]The market has priced in your lunch break.
+  #[dim]This is not financial advice.
+
+  #[dim]q close

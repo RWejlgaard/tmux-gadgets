@@ -1,0 +1,14 @@
+#[fg=default](=^.^=)#[fg=default]
+
+
+  #[bold]Pet
+
+     /\_/\
+    (=^.^=)
+     > ^ <
+
+  All is well.
+
+  #[dim]Processor 12%   Memory 48%   Meals 14
+
+  #[dim]f feed   q close

@@ -1,0 +1,17 @@
+night shift
+
+
+  #[bold]Radio
+
+  #[fg=colour1]((o))#[fg=default]  You are listening to night shift, on laptop.
+
+  Traffic on the processor: CPU: 12%
+  In real estate, memory: MEM: 48%
+  Now the weather: TEMP: 54°
+  Our travel desk reports: NET: ↓1.2M ↑80K
+  From the world of culture: main ±3 ↑1
+  The time: 02:14
+
+  #[dim]Stay tuned for white noise from /dev/urandom.
+
+  #[dim]q close

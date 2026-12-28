@@ -1,0 +1,14 @@
+#[fg=yellow]7 panes#[fg=default]
+
+
+  #[bold]Landlord
+
+  shop                       4 x £12       £48
+  api                        2 x £12       £24
+  home                       1 x £12       £12
+                                       --------
+  Total for today                          £84
+
+  Empty panes are charged as well.
+
+  #[dim]p pay   q close
