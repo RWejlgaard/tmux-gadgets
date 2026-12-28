@@ -17,8 +17,9 @@ awake() {
     local pid="" end="" text=""
     { read -r pid end text < "$(state_file)"; } 2>/dev/null
     [ -n "$pid" ] || return
-    # The ps of busybox has no -p
-    { ps -o args= -p "$pid" || tr '\0' ' ' < "/proc/$pid/cmdline"; } 2>/dev/null |
+    # The ps of busybox has no -p. On macOS the process turns into the command it runs, and
+    # caffeinate goes on as a child of it.
+    { ps -o args= -p "$pid" || tr '\0' ' ' < "/proc/$pid/cmdline"; [ "$OS" != Darwin ] || pgrep -l -P "$pid"; } 2>/dev/null |
         grep -qE 'systemd-inhibit|elogind-inhibit|caffeinate' && echo "$pid $end $text"
 }
 

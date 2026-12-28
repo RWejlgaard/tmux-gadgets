@@ -10,7 +10,7 @@ items() {
             colour = state == "waiting" ? 3 : (state == "busy" ? 2 : 8)
             folder = $4
             if (index(folder "/", home "/") == 1) folder = "~" substr(folder, length(home) + 1)
-            printf "%s %s\t%s\t%-8s %s  (%s)\n", $2, $3, colour, state, $5 == "" ? "Session" : $5, folder
+            printf "%s %s\t%s\t%-8s %s  (%s)\n", $2, $3, colour, state, ($5 == "" ? "Session" : $5), folder
         }' "$TMP/sessions"
     done
 }

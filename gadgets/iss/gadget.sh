@@ -43,7 +43,7 @@ find_passes() {
                 if (!start) { start = t; from = wind[int(mod(sat_azimuth + 22.5, 360) / 45) + 1]; top = 0 }
                 if (sat_height > top) top = sat_height
             } else if (start) {
-                if (top >= least) printf "%d %d %.0f %s %s\n", start, t, top, from, sun_height(start, lat, lon) < -6 ? "dark" : "light"
+                if (top >= least) printf "%d %d %.0f %s %s\n", start, t, top, from, (sun_height(start, lat, lon) < -6 ? "dark" : "light")
                 start = 0
             }
         }

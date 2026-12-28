@@ -16,7 +16,7 @@ list_tunnels() {
     local active=" " name type state
     if [ "$OS" = "Darwin" ]; then
         # * (Connected)      ID VPN (com.wireguard.macos) "Office"     [VPN:...]
-        scutil --nc list 2>/dev/null | awk '/^\*/ && match($0, /"[^"]*"/) {
+        scutil --nc list 2>/dev/null | awk '/^\*/ && !/\(io\.tailscale\./ && match($0, /"[^"]*"/) {
             print (/\(Connected\)/ ? "up" : "down"), "macos", substr($0, RSTART + 1, RLENGTH - 2) }'
         return
     fi

@@ -20,13 +20,13 @@ read_ups() {
             $1 == "ups.status" { on = $2 ~ /OB/ ? "battery" : "power" }
             $1 == "battery.charge" { charge = $2 + 0 }
             $1 == "battery.runtime" { left = int($2 / 60) }
-            END { if (on != "") print on, charge == "" ? "-" : charge, left == "" ? "-" : left }'
+            END { if (on != "") print on, (charge == "" ? "-" : charge), (left == "" ? "-" : left) }'
     elif has apcaccess; then
         ups_details | awk -F ' *: *' '
             $1 == "STATUS" { on = $2 ~ /ONBATT/ ? "battery" : "power" }
             $1 == "BCHARGE" { charge = int($2) }
             $1 == "TIMELEFT" { left = int($2) }
-            END { if (on != "") print on, charge == "" ? "-" : charge, left == "" ? "-" : left }'
+            END { if (on != "") print on, (charge == "" ? "-" : charge), (left == "" ? "-" : left) }'
     elif [ "$OS" = "Darwin" ]; then
         # The battery of a laptop is called InternalBattery
         pmset -g batt 2>/dev/null | awk '

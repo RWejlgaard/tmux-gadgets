@@ -31,12 +31,12 @@ look_up() {
         LC_ALL=C dig +tries=1 +time=3 ${2:+"@$2"} "$1" 2>/dev/null | awk '
             /status: (NOERROR|NXDOMAIN)/ { ok = 1 }
             /Query time:/ { time = $4 }
-            END { print ok && time != "" ? time : "-" }'
+            END { print (ok && time != "" ? time : "-") }'
     elif has drill; then
         LC_ALL=C drill ${2:+"@$2"} "$1" 2>/dev/null | awk '
             /rcode: (NOERROR|NXDOMAIN)/ { ok = 1 }
             /Query time:/ { time = $4 }
-            END { print ok && time != "" ? time : "-" }'
+            END { print (ok && time != "" ? time : "-") }'
     elif [ -z "$2" ] && has getent; then
         before=$(milliseconds)
         with_timeout 5 getent ahostsv4 "$1" >/dev/null 2>&1 || { echo -; return; }

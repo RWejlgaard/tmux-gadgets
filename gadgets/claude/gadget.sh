@@ -29,7 +29,7 @@ list_sessions() {
             state = "idle"
             if (v["status"] == "busy" || (v["status"] == "" && v["state"] == "working")) state = "busy"
             if (v["status"] == "waiting" || v["state"] == "blocked") state = "waiting"
-            printf "%s\t%s\t%s\t%s\t%s\n", state, v["pid"], v["id"] == "" ? "-" : v["id"], v["cwd"], v["name"]
+            printf "%s\t%s\t%s\t%s\t%s\n", state, v["pid"], (v["id"] == "" ? "-" : v["id"]), v["cwd"], v["name"]
         }'
 }
 

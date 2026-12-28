@@ -10,7 +10,10 @@ SETTINGS=(
 )
 
 # The app for macOS doesn't put its command in the PATH
-TAILSCALE=$(command -v tailscale || echo /Applications/Tailscale.app/Contents/MacOS/Tailscale)
+TAILSCALE_APP=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+TAILSCALE=$(command -v tailscale || echo "$TAILSCALE_APP")
+# It crashes when it's run through a link
+[ "$(readlink "$TAILSCALE")" = "$TAILSCALE_APP" ] && TAILSCALE=$TAILSCALE_APP
 
 gadget_status() {
     [ -x "$TAILSCALE" ] || return

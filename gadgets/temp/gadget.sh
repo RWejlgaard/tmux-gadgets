@@ -31,5 +31,5 @@ gadget_status() {
     fi
     [ -z "$temp" ] && return
     record "$temp"
-    paint "$(level "$temp")" "$temp°C"
+    paint "$(level "$temp")" "${temp}°C"
 }

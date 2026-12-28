@@ -20,6 +20,11 @@ battery_macos() {
     cur=$(echo "$data" | awk -F' = ' '/"AppleRawCurrentCapacity"/{print $2; exit}')
     max=$(echo "$data" | awk -F' = ' '/"AppleRawMaxCapacity"/{print $2; exit}')
     remain=$(echo "$data" | awk -F' = ' '/"TimeRemaining"/{print $2; exit}')
+    if [ -z "$cur" ] || [ -z "$max" ]; then
+        # macOS 27 doesn't have the raw ones any more
+        cur=$(echo "$data" | awk -F' = ' '/^[ |]*"CurrentCapacity" = /{print $2; exit}')
+        max=$(echo "$data" | awk -F' = ' '/^[ |]*"MaxCapacity" = /{print $2; exit}')
+    fi
     [ "${max:-0}" -gt 0 ] || return
     percent=$((cur * 100 / max))
     # 65535 is the sentinel for "not yet calculated".

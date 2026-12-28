@@ -1,6 +1,6 @@
 details() {
     if [ "$OS" = "Darwin" ]; then
-        pmset -g batt 2>/dev/null | sed 's/^/  /'
+        pmset -g batt 2>/dev/null | tr '\t' ' ' | sed 's/ (id=[0-9]*)//; s/ present: true//; s/^ */  /'
         return
     fi
     local file

@@ -47,7 +47,7 @@ gadget_status() {
         $2 == "down" { down++; name = $1 }
         $5 + 0 > worst { worst = $5; host = $1; what = "memory" }
         $6 + 0 > worst { worst = $6; host = $1; what = "disk" }
-        END { print NR, down + 0, worst + 0, down == 1 ? name : (host == "" ? "-" : host), what }')
+        END { print NR, down + 0, worst + 0, (down == 1 ? name : (host == "" ? "-" : host)), what }')
     [ "${total:-0}" -eq 0 ] && return
     if [ "$down" -eq 1 ]; then paint red "$host down"
     elif [ "$down" -gt 1 ]; then paint red "$down of $total down"
