@@ -1,0 +1,11 @@
+#[fg=yellow]4#[fg=default]
+
+
+  #[bold]Inbox
+
+  #[reverse] #[fg=colour3]●#[fg=default] Sam Doe                  Lunch on Friday?                                  #[default]
+   #[fg=colour3]●#[fg=default] Example Bank             Your statement is ready
+   #[fg=colour3]●#[fg=default] Robin                    Photos from the trip
+   #[fg=colour3]●#[fg=default] Weekly news              Ten things about terminals
+
+  #[dim]q close

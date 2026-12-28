@@ -1,0 +1,9 @@
+#[fg=red]postgres +1#[fg=default]
+
+
+  #[bold]Out of memory
+
+  #[reverse] #[fg=colour1]●#[fg=default] postgres                       1h 6m ago                     #[default]
+   #[fg=colour1]●#[fg=default] chrome                         8h 20m ago
+
+  #[dim]c clear   q close

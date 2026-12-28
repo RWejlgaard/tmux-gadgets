@@ -1,0 +1,11 @@
+#[fg=green]3#[fg=default]
+
+
+  #[bold]Containers
+
+  #[reverse] #[fg=colour2]●#[fg=default] web                      Up 2 hours (healthy)       nginx:1.29             #[default]
+   #[fg=colour2]●#[fg=default] database                 Up 2 hours                 postgres:17
+   #[fg=colour3]●#[fg=default] cache                    Up 2 hours (Paused)        redis:8
+   #[fg=colour8]●#[fg=default] migrate                  Exited (0) 2 hours ago     shop:dev
+
+  #[dim]Enter logs   s start/stop   r restart   e shell   x remove   q close

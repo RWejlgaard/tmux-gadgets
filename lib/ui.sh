@@ -13,8 +13,8 @@ REFRESH=2
 GRAB_KEYS=0
 
 # Reads a key. Sets KEY to the character or to Up, Down, Left, Right, S-Up, S-Down,
-# Home, End, Enter, Space, Tab, BSpace, Escape, Click (with CLICK_X and CLICK_Y,
-# counted from 1), or nothing if the time ran out. Fails when the input ends.
+# Home, End, Delete, Enter, Space, Tab, BSpace, Escape, WheelUp, WheelDown, Click (with
+# CLICK_X and CLICK_Y, counted from 1), or nothing if the time ran out. Fails when the input ends.
 read_key() {
     local char sequence="" wait=0.1 started=$SECONDS
     # The rest of a sequence arrives at once, but bash 3.2 can only wait for whole
@@ -45,8 +45,11 @@ read_key() {
                 '[D'|OD) KEY=Left ;;
                 '[H'|OH|'[1~') KEY=Home ;;
                 '[F'|OF|'[4~') KEY=End ;;
+                '[3~') KEY=Delete ;;
                 '[1;2A') KEY=S-Up ;;
                 '[1;2B') KEY=S-Down ;;
+                '[<64;'*M) KEY=WheelUp ;;
+                '[<65;'*M) KEY=WheelDown ;;
                 '[<0;'*M)
                     sequence=${sequence#'[<0;'} sequence=${sequence%M}
                     KEY=Click CLICK_X=${sequence%;*} CLICK_Y=${sequence#*;}

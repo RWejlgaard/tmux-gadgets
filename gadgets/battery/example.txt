@@ -1,0 +1,22 @@
+#[fg=green]81%#[fg=default] - 5h 5m
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                                 Battery#[default]
+
+  #[dim]   100% │#[default]#[fg=colour2]▆▅▅▅▅▅▅▅▄▄▄▄▄▄▄▃▃▃▃▂▂▂▂▂▂▂▂▁▁▁▁
+  #[dim]        │#[default]#[fg=colour2]██████████████████████████████████████▇▇▇▇▇▆▆▆▆▆▆▆▅▅▅▅▄▄▄▄▄▄
+  #[dim]        │#[default]#[fg=colour2]████████████████████████████████████████████████████████████
+  #[dim]        │#[default]#[fg=colour2]████████████████████████████████████████████████████████████
+  #[dim]    44% │#[default]#[fg=colour2]████████████████████████████████████████████████████████████
+  #[dim]        │#[default]#[fg=colour2]████████████████████████████████████████████████████████████
+  #[dim]        │#[default]#[fg=colour2]████████████████████████████████████████████████████████████
+  #[dim]     0% │#[default]#[fg=colour2]████████████████████████████████████████████████████████████
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]81%#[default]   avg #[bold]89%#[default]   min #[bold]81%#[default]   max #[bold]97%
+
+  #[dim]Discharging#[default] at 8.4W   #[dim]Health#[default] 96%   #[dim]Cycles#[default] 210
+  #[dim]Power profile#[default] balanced
+
+  #[dim]p power profile   ←→ or click to change period   q close

@@ -1,5 +1,6 @@
 NAME="Memory"
 LABEL="RAM:"
+CATEGORY="System"
 ABOUT="How much memory is in use."
 MENU="History and the largest programs"
 MENU_SIZE=76x30

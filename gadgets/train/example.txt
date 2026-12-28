@@ -1,0 +1,16 @@
+~ ~  ~         [##]=[##]=[##]==OOo      
+
+
+  #[bold]Steam engine
+
+                         (  ) (@@)  ( )
+                    ____    ________
+     [####]=[####]=|    |==|  ()  ||_o
+      o  o   o  o   o  o    (_)(_)(_)\
+    ===================================
+
+  cargo                      17s ago
+  rsync                      1h ago
+  npm                        2h ago
+
+  #[dim]t send one   q close

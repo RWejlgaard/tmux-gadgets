@@ -1,0 +1,16 @@
+git status x84
+
+
+  #[bold]Top command
+
+  git status              84  #[fg=colour4]█████████████████████
+  ls                      41  #[fg=colour4]██████████
+  cargo test              37  #[fg=colour4]█████████
+  cd                      22  #[fg=colour4]██████
+  git diff                18  #[fg=colour4]█████
+  nvim                     9  #[fg=colour4]███
+  rm                       4  #[fg=colour4]█
+
+  It hasn't changed since the last time you looked.
+
+  #[dim]q close

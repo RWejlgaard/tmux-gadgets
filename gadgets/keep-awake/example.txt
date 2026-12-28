@@ -1,0 +1,16 @@
+#[fg=yellow]2h 10m left#[fg=default]
+
+
+  #[bold]Keep awake
+
+  Your computer stays awake for 2h 10m.
+
+  #[reverse] #[fg=colour1]●#[fg=default] Let it sleep                                             #[default]
+     For an hour
+     For 2 hours
+     For 8 hours
+     Until you turn it off
+  #[dim]Until this is done
+   #[fg=colour2]●#[fg=default] cargo build --release
+
+  #[dim]Enter choose   q close

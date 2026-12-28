@@ -1,0 +1,15 @@
+(___)
+
+
+  #[bold]Pet rock
+
+  #[fg=colour245]         _____
+  #[fg=colour245]     .--´     `-.
+  #[fg=colour245]    /            \
+  #[fg=colour245]   (______________)
+
+  It's there for you.
+
+  #[dim]Times petted: 7
+
+  #[dim]p pet it   q close

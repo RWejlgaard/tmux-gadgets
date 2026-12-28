@@ -1,0 +1,22 @@
+#[fg=green]3400#[fg=default]
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                                    Fans#[default]
+
+  #[dim]   3622 │#[default]                                     #[fg=colour2]▁▂▃▃▂
+  #[dim]        │#[default]                                 #[fg=colour2]▇▇▇██████
+  #[dim]        │#[default]                                 #[fg=colour2]█████████▁
+  #[dim]        │#[default]                                #[fg=colour2]▇██████████
+  #[dim]   2528 │#[default]                                #[fg=colour2]███████████
+  #[dim]        │#[default]                                #[fg=colour2]███████████
+  #[dim]        │#[default]#[fg=colour2]▁▁▁▁         ▁▁▁▁         ▁▁▁   ███████████        ▁▁▁▁
+  #[dim]   1678 │#[default]#[fg=colour2]█████▇▆▆▅▆▆▇██████▇▆▅▅▆▇███████▇███████████▇▆▆▅▆▆▇██████▇▆▆▅
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]1840#[default]   avg #[bold]2161#[default]   min #[bold]1840#[default]   max #[bold]3460
+
+  thinkpad fan1                          3400 rpm
+  thinkpad fan2                          3120 rpm
+
+  #[dim]←→ or click to change period   q close

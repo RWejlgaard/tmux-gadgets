@@ -8,6 +8,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 . "$ROOT/lib/common.sh"
 . "$ROOT/lib/ui.sh"
 . "$ROOT/lib/graph.sh"
+. "$ROOT/lib/list.sh"
 
 load_gadget "$1" || exit 1
 script="$GADGET_DIR/$2.sh"

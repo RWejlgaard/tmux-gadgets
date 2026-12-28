@@ -1,0 +1,11 @@
+#[fg=yellow]work:4 home:2#[fg=default]
+
+
+  #[bold]Bells
+
+  #[reverse]   work:1           editor                                      #[default]
+   #[fg=colour1]●#[fg=default] work:4           deploy                       bell
+   #[fg=colour3]●#[fg=default] home:2           logs                         new output
+   #[fg=colour8]●#[fg=default] home:3           chat                         watched
+
+  #[dim]Enter go to it   w watch for output   q close

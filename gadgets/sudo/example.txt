@@ -1,0 +1,9 @@
+#[fg=red]unlocked#[fg=default]
+
+
+  #[bold]Sudo
+
+  #[reverse] #[fg=colour1]●#[fg=default] work:2 deploy                            for 4m          #[default]
+   #[fg=colour1]●#[fg=default] home:1 bash                              for 1m
+
+  #[dim]Enter go to it   l lock all   q close

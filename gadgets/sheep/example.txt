@@ -1,0 +1,11 @@
+312
+
+
+  #[bold]Sheep
+
+                                 ,@@@o
+                      |=|=|       || |
+
+  1 sheep of 312.
+
+  #[dim]q close

@@ -2,6 +2,8 @@
 NAME="@NAME@"
 # In front of what gadget_status prints. People can change it in the settings.
 LABEL="@NAME@:"
+# System, Hardware, Network, Tmux, Development, Media, Time, Fun or Other
+CATEGORY="Other"
 ABOUT="Says hello."
 MENU="Who's logged in"
 # Tools it can't do without, if any

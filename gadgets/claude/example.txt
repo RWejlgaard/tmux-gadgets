@@ -1,0 +1,10 @@
+#[fg=yellow]1 WAITING#[fg=default]
+
+
+  #[bold]Claude Code
+
+  #[reverse] #[fg=colour3]●#[fg=default] waiting  Add a dark theme  (~/shop)                                #[default]
+   #[fg=colour2]●#[fg=default] busy     Fix the flaky checkout test  (~/shop)
+   #[fg=colour8]●#[fg=default] idle     Tidy up the shell config  (~/dotfiles)
+
+  #[dim]Enter go to it   q close

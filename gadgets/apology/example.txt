@@ -1,0 +1,15 @@
+#[fg=yellow]sorry about earlier (10:08)#[fg=default]
+
+
+  #[bold]Apology
+
+  Dear sam,
+
+  At 10:08 I ran out of memory and stopped chrome. That
+  was not how I wanted this to go.
+
+  It won't happen again until it does.
+
+  Yours, laptop
+
+  #[dim]f forgive   q close

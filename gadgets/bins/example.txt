@@ -1,0 +1,10 @@
+#[fg=yellow]glass tonight#[fg=default]
+
+
+  #[bold]Bins
+
+  #[reverse] #[fg=colour3]●#[fg=default] glass                  Tue 29 Dec   tomorrow       #[default]
+   #[fg=colour8]●#[fg=default] paper                  Fri 1 Jan    in 4 days
+   #[fg=colour8]●#[fg=default] general waste          Tue 5 Jan    in 8 days
+
+  #[dim]q close

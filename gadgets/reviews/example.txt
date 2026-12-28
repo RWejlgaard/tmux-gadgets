@@ -1,0 +1,16 @@
+firefox #[fg=yellow]★★☆☆☆#[fg=default]
+
+
+  #[bold]Reviews
+
+  3.7 out of 5, from 7 programs
+
+  firefox            #[fg=colour3]★★☆☆☆#[fg=default]  No room. I had to put things in the hall.
+  Slack              #[fg=colour3]★★★★☆#[fg=default]  Would allocate again.
+  cargo              #[fg=colour3]★★★☆☆#[fg=default]  They keep me busy. Is there a break room?
+  postgres           #[fg=colour3]★★★★☆#[fg=default]  Cosy. The cache was still warm.
+  nvim               #[fg=colour3]★★★★☆#[fg=default]  Quiet place, slept all day.
+  tmux: server       #[fg=colour3]★★★★☆#[fg=default]  No complaints, no signals.
+  sshd               #[fg=colour3]★★★★★#[fg=default]  Quiet place, slept all day.
+
+  #[dim]q close

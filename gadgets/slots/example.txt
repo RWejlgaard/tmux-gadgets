@@ -1,0 +1,14 @@
+7 ♥ ♦
+
+
+  #[bold]Slot machine
+
+    ┌─────┬─────┬─────┐
+    │     │     │     │  o
+    │  7  │  ♥  │  ♦  │ /
+    │     │     │     │/
+    └─────┴─────┴─────┘
+
+  #[dim]Spins: 31, jackpots: 1, paid out: 0
+
+  #[dim]space spin   q close

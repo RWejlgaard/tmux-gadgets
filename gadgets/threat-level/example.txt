@@ -1,0 +1,15 @@
+#[fg=yellow]ELEVATED#[fg=default]
+
+
+  #[bold]Threat level
+
+  #[dim] SEVERE
+  #[dim] HIGH
+  #[reverse] ELEVATED   #[default] <
+  #[dim] GUARDED
+  #[dim] LOW
+
+  bash     on pts/3      process 4120
+  zsh      on pts/7      process 5210
+
+  #[dim]q close

@@ -1,0 +1,10 @@
+#[fg=yellow]INNER: laptop#[fg=default]
+
+
+  #[bold]Nested tmux
+
+  This is the inner one. The outer one gets your keys first.
+
+  If its prefix is C-b as well, press that twice for this one.
+
+  #[dim]q close

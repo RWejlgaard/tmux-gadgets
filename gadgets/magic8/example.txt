@@ -1,0 +1,16 @@
+ask again later
+
+
+  #[bold]Magic 8 ball
+
+          _.-----._
+        .´  _____  `.
+       /   /     \   \
+      |   |   8   |   |
+       \   \_____/   /
+        `._       _.´
+           `-----´
+
+       #[bold]ask again later
+
+  #[dim]space shake it   q close

@@ -1,0 +1,17 @@
+#[fg=yellow]dark-theme ±4#[fg=default]
+
+
+  #[bold]Git
+
+  dark-theme  #[dim]~/shop
+
+  #[dim]097df8d#[default] Add colours for the dark theme                 #[dim]2 hours ago
+  #[dim]8f750e8#[default] Take payments                                  #[dim]2 days ago
+  #[dim]40a6811#[default] Start the shop                                 #[dim]3 days ago
+
+  #[reverse] #[fg=colour3]●#[fg=default] changed          README.md                                             #[default]
+   #[fg=colour3]●#[fg=default] changed          src/theme.css
+   #[fg=colour2]●#[fg=default] staged           src/toggle.js
+   #[fg=colour8]●#[fg=default] new              notes.txt
+
+  #[dim]Enter diff   l log   f fetch   q close

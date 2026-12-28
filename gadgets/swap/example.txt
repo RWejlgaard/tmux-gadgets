@@ -1,0 +1,26 @@
+#[fg=yellow]3.1G#[fg=default]
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                                    Swap#[default]
+
+  #[dim]  2522M │#[default]                                                          #[fg=colour3]▁▂
+  #[dim]        │#[default]                                                    #[fg=colour3]▂▃▄▅▇███
+  #[dim]        │#[default]                                             #[fg=colour3]▁▂▃▅▆▇█████████
+  #[dim]        │#[default]                                       #[fg=colour3]▁▃▄▅▆████████████████
+  #[dim]  1342M │#[default]                                #[fg=colour3]▁▂▃▄▆▇██████████████████████
+  #[dim]        │#[default]                          #[fg=colour3]▁▂▄▅▆▇████████████████████████████
+  #[dim]        │#[default]                    #[fg=colour3]▂▃▄▅▇███████████████████████████████████
+  #[dim]   425M │#[default]#[fg=colour3]▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▅▆▇█████████████████████████████████████████
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]2347M#[default]   avg #[bold]1224M#[default]   min #[bold]600M#[default]   max #[bold]2347M
+
+  3.1G of 8.0G in use
+
+    1400M  firefox
+     800M  code
+     500M  slack
+     200M  postgres
+
+  #[dim]←→ or click to change period   q close

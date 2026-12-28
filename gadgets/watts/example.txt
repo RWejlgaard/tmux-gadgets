@@ -1,0 +1,15 @@
+£0.22 today
+
+
+  #[bold]Power cost
+
+  #[dim]Now#[default]   14.3 W
+
+  Mon 28 Dec        0.806 kWh  £0.22
+  Sun 27 Dec        0.757 kWh  £0.20
+  Sat 26 Dec        0.709 kWh  £0.19
+  Fri 25 Dec        0.661 kWh  £0.18
+  Thu 24 Dec        0.613 kWh  £0.17
+  Wed 23 Dec        0.565 kWh  £0.15
+
+  #[dim]q close

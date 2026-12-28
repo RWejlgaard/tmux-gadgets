@@ -1,0 +1,13 @@
+#[fg=yellow]Standup in 11m#[fg=default]
+
+
+  #[bold]Agenda
+
+  #[dim]2026-12-28
+  #[reverse] #[fg=colour8]●#[fg=default] all day  Holiday in Denmark                                  #[default]
+   #[fg=colour2]●#[fg=default] 10:17    Standup
+   #[fg=colour2]●#[fg=default] 23:30    Call the bank
+  #[dim]2026-12-29
+   #[fg=colour2]●#[fg=default] 10:00    Dentist
+
+  #[dim]r check again   q close

@@ -1,0 +1,9 @@
+#[fg=green]PHOTOS +1#[fg=default]
+
+
+  #[bold]Drives
+
+  #[reverse] #[fg=colour2]●#[fg=default] PHOTOS               28.6G  4.3G free     /media/photos            #[default]
+   #[fg=colour8]●#[fg=default] Backup Plus           1.8T  locked
+
+  #[dim]Enter mount/unmount   o open   e eject   q close

@@ -1,0 +1,10 @@
+#[fg=red]● MIC: Firefox#[fg=default]
+
+
+  #[bold]Microphone and camera
+
+  The microphone is on.
+
+  #[reverse] #[fg=colour1]●#[fg=default] Microphone   Firefox                               #[default]
+
+  #[dim]m mute the microphone   q close

@@ -1,0 +1,13 @@
+#[fg=yellow]on battery, 14m#[fg=default]
+
+
+  #[bold]UPS
+
+  battery.charge: 63
+  battery.runtime: 840
+  input.voltage: 0.0
+  ups.load: 22
+  ups.model: Back-up 700
+  ups.status: OB DISCHRG
+
+  #[dim]q close

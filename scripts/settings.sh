@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
 
-# Settings, in a window of their own: a list of all gadgets to turn on and off and
-# put in order, and next to it the details and settings of the selected one. Every
-# change is saved and shown on the status bar right away.
+# Settings, in a window of their own: a list of the gadgets on the status bar to put in
+# order, and next to it the details and settings of the selected one. The gallery has
+# the other ones. Every change is saved and shown on the status bar right away.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 . "$ROOT/lib/common.sh"
 . "$ROOT/lib/ui.sh"
+. "$ROOT/lib/gallery.sh"
 
 # Line that the list starts on, and the columns it takes up
 FIRST_ROW=4
 LIST_WIDTH=30
+# Column of the button that opens the gallery
+ADD_X=21
 selected=0
 # First gadget in view, for when they don't all fit
 top=0
@@ -34,11 +37,13 @@ folder_label() {
     echo "[${name:-…}]"
 }
 
+# The ones that aren't in the config are left to the gallery
 load_names() {
     local gadget
     load_gadgets
+    GADGETS=("${GADGETS[@]:0:$LISTED}") ENABLED=("${ENABLED[@]:0:$LISTED}") INSIDE=("${INSIDE[@]:0:$LISTED}")
     names=()
-    for gadget in "${GADGETS[@]}"; do
+    for gadget in ${GADGETS[@]+"${GADGETS[@]}"}; do
         if is_folder "$gadget"; then
             names+=("$(folder_label "$gadget")")
             continue
@@ -52,6 +57,10 @@ load_names() {
 load_details() {
     local line key label kind default
     setting_keys=() setting_labels=() setting_kinds=() setting_defaults=() setting_values=()
+    if [ "${#GADGETS[@]}" -eq 0 ]; then
+        about="Press a to choose gadgets." menu="" needs=""
+        return
+    fi
     if is_folder "${GADGETS[$selected]}"; then
         about="Groups gadgets. Clicking it on the status bar lists the ones inside."
         menu="" needs=""
@@ -142,6 +151,7 @@ add_details() {
 draw_details() {
     local gadget=${GADGETS[$selected]} name text now="" i value style
     details=()
+    [ "${#GADGETS[@]}" -eq 0 ] && { add_details "" "$about"; return; }
     while read -r name _ text; do
         [ "$name" = "$gadget" ] && now=$text
     done 2>/dev/null < "$STATE_DIR/visible"
@@ -187,6 +197,10 @@ draw_details() {
 
 draw() {
     local rows=$((ROWS - FIRST_ROW + 1)) i g box style indent label more="" width details=()
+    if [ "$browsing" = 1 ]; then
+        draw_gallery
+        return
+    fi
     [ "$rows" -lt 1 ] && rows=1
     [ "$selected" -lt "$top" ] && top=$selected
     [ "$selected" -ge $((top + rows)) ] && top=$((selected - rows + 1))
@@ -199,7 +213,8 @@ draw() {
     [ "$width" -ge 18 ] && draw_details
 
     [ "${#GADGETS[@]}" -gt "$rows" ] && more="   $((selected + 1)) of ${#GADGETS[@]}"
-    printf '\n  %sGadget settings%s%s%s%s\n\n' "$BOLD" "$RESET" "$DIM" "$more" "$RESET"
+    # The button is at ADD_X, see on_click
+    printf '\n  %sGadget settings%s   %s + Add gadgets %s%s%s%s\n\n' "$BOLD" "$RESET" "$REV" "$RESET" "$DIM" "$more" "$RESET"
     for ((i = 0; i < rows; i++)); do
         g=$((top + i))
         if [ "$g" -lt "${#GADGETS[@]}" ]; then
@@ -228,10 +243,11 @@ set_footer() {
     elif [ -n "$focus" ]; then
         FOOTER="↑↓ select   enter change   r default   ← back   q close"
     else
-        FOOTER="↑↓ select   space on/off   J K move   "
+        FOOTER="a add  space on/off   J K move   "
         [ "${#setting_keys[@]}" -gt 0 ] && FOOTER+="→ settings   "
         FOOTER+="n new folder   "
-        is_folder "${GADGETS[$selected]}" && FOOTER+="x remove folder   "
+        if is_folder "${GADGETS[$selected]}"; then FOOTER+="x remove folder   "
+        elif [ "${#GADGETS[@]}" -gt 0 ]; then FOOTER+="x remove   "; fi
         FOOTER+="r reset   q close"
     fi
 }
@@ -244,7 +260,16 @@ select_gadget() {
     load_details
 }
 
+# After the list has changed: the selected one may be gone
+reselect() {
+    [ "$selected" -ge "${#GADGETS[@]}" ] && selected=$((${#GADGETS[@]} - 1))
+    [ "$selected" -lt 0 ] && selected=0
+    focus=""
+    load_details
+}
+
 toggle() {
+    [ "${#GADGETS[@]}" -gt 0 ] || return
     ENABLED[selected]=$((1 - ENABLED[selected]))
     save_gadgets
 }
@@ -288,6 +313,7 @@ swap() {
 # Moves the selection up (-1) or down (1). Gadgets go in and out of folders on the
 # way, and folders move with everything in them.
 move() {
+    [ "${#GADGETS[@]}" -gt 0 ] || return
     local i=$selected last=$((${#GADGETS[@]} - 1)) end other
     end=$(folder_end "$i")
     if [ "$1" -lt 0 ]; then
@@ -332,7 +358,9 @@ move() {
 # in a folder or is one, and asks for the name
 new_folder() {
     local at=$selected new=${#GADGETS[@]}
-    if is_folder "${GADGETS[$at]}" || [ "${INSIDE[$at]}" = 1 ]; then
+    if [ "$new" -eq 0 ]; then
+        at=0
+    elif is_folder "${GADGETS[$at]}" || [ "${INSIDE[$at]}" = 1 ]; then
         while [ "${INSIDE[$((at + 1))]:-0}" = 1 ]; do at=$((at + 1)); done
         at=$((at + 1))
     else
@@ -348,16 +376,46 @@ new_folder() {
     naming=1
 }
 
+# take_out <index>: removes it from the list
+take_out() {
+    # shellcheck disable=SC2046
+    arrange $(span 0 $(($1 - 1))) $(span $(($1 + 1)) $((${#GADGETS[@]} - 1)))
+}
+
+# add_gadget <gadget> <name>: puts it after the selected one, or at the end of the
+# selected folder, and selects it
+add_gadget() {
+    local new=${#GADGETS[@]} at=0 in_folder=0
+    if [ "$new" -gt 0 ]; then
+        at=$(($(folder_end "$selected") + 1))
+        in_folder=${INSIDE[$selected]}
+        is_folder "${GADGETS[$selected]}" && in_folder=1
+    fi
+    GADGETS+=("$1") ENABLED+=(1) INSIDE+=("$in_folder") names+=("$2")
+    # shellcheck disable=SC2046
+    arrange $(span 0 $((at - 1))) "$new" $(span "$at" $((new - 1)))
+    selected=$at
+}
+
+# Its settings stay, for when it's added again
+remove_gadget() {
+    [ "${#GADGETS[@]}" -gt 0 ] || return
+    if is_folder "${GADGETS[$selected]}"; then
+        remove_folder
+        return
+    fi
+    take_out "$selected"
+    reselect
+    save_gadgets
+}
+
 # Leaves the gadgets that are in it
 remove_folder() {
     local i end
-    is_folder "${GADGETS[$selected]}" || return
     end=$(folder_end "$selected")
     for ((i = selected + 1; i <= end; i++)); do INSIDE[i]=0; done
-    # shellcheck disable=SC2046
-    arrange $(span 0 $((selected - 1))) $(span $((selected + 1)) $((${#GADGETS[@]} - 1)))
-    [ "$selected" -ge "${#GADGETS[@]}" ] && selected=$((${#GADGETS[@]} - 1))
-    select_gadget "$selected"
+    take_out "$selected"
+    reselect
     save_gadgets
 }
 
@@ -374,8 +432,7 @@ rename_folder() {
 reset_gadgets() {
     rm -f "$CONFIG_DIR/gadgets.conf"
     load_names
-    [ "$selected" -ge "${#GADGETS[@]}" ] && selected=0
-    select_gadget "$selected"
+    reselect
     refresh_status
 }
 
@@ -419,7 +476,9 @@ edit_key() {
 
 on_key() {
     message=""
-    if [ "$editing" = 1 ]; then
+    if [ "$browsing" = 1 ]; then
+        gallery_key "$1"
+    elif [ "$editing" = 1 ]; then
         edit_key "$1"
     elif [ -n "$focus" ]; then
         case "$1" in
@@ -431,16 +490,17 @@ on_key() {
         esac
     else
         case "$1" in
-            Up|k) select_gadget $((selected - 1)) ;;
-            Down|j) select_gadget $((selected + 1)) ;;
+            Up|k|WheelUp) select_gadget $((selected - 1)) ;;
+            Down|j|WheelDown) select_gadget $((selected + 1)) ;;
             Home) select_gadget 0 ;;
             End) select_gadget $((${#GADGETS[@]} - 1)) ;;
             S-Up|K) move -1 ;;
             S-Down|J) move 1 ;;
             Enter|Space) toggle ;;
             Right|l|Tab) focus_setting 0 ;;
+            a) open_gallery ;;
             n) new_folder ;;
-            x) remove_folder ;;
+            x|Delete) remove_gadget ;;
             r) reset_gadgets ;;
         esac
     fi
@@ -450,7 +510,11 @@ on_key() {
 on_click() {
     local row
     [ "$editing" = 1 ] && return
-    if [ "$1" -le $((LIST_WIDTH + 2)) ]; then
+    if [ "$browsing" = 1 ]; then
+        gallery_click "$1" "$2"
+    elif [ "$2" -eq 2 ]; then
+        [ "$1" -ge "$ADD_X" ] && [ "$1" -lt $((ADD_X + 15)) ] && open_gallery
+    elif [ "$1" -le $((LIST_WIDTH + 2)) ]; then
         row=$(($2 - FIRST_ROW + top))
         [ "$2" -ge "$FIRST_ROW" ] && [ "$row" -lt "${#GADGETS[@]}" ] || return
         select_gadget "$row"

@@ -1,0 +1,11 @@
+19 GB
+
+
+  #[bold]Clutter
+
+  #[reverse] #[fg=colour3]●#[fg=default]    12G  ~/shop/target                                                  #[default]
+   #[fg=colour3]●#[fg=default]   4.2G  ~/.cache/pip
+   #[fg=colour3]●#[fg=default]   2.2G  ~/Downloads/linux.iso
+   #[fg=colour8]●#[fg=default]   717M  ~/old-site/node_modules
+
+  #[dim]Enter open a window there   x trash   r check again   q close

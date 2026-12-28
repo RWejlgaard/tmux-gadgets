@@ -1,0 +1,12 @@
+#[fg=green]ON#[fg=default]
+
+Wi-Fi
+ ● Home                         ▂▄▆█  WPA2  (1)
+   Upstairs                     ▂▄▆   WPA2  (2)
+   Coffee Corner                ▂▄    open  (3)
+   Neighbour                    ▂     WPA3  (4)
+---
+ Rescan                                     (r)
+ Disconnect                                 (d)
+ Edit connections                           (e)
+ Turn Wi-Fi off                             (o)

@@ -1,5 +1,6 @@
 NAME="Bluetooth"
 LABEL="BT:"
+CATEGORY="Hardware"
 ABOUT="Whether Bluetooth is on or off."
 MENU="Connect, disconnect and pair devices"
 MENU_SIZE=52x20

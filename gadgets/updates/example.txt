@@ -1,0 +1,14 @@
+#[fg=green]5#[fg=default]
+
+
+  #[bold]Updates
+
+  #[dim]portage
+  #[reverse]   www-client/firefox                             147.0               #[default]
+     dev-lang/rust                                  1.93.0
+     app-editors/neovim                             0.12.1
+     net-misc/curl                                  8.18.0
+  #[dim]brew
+     gh                                             2.84.0
+
+  #[dim]u install all   r check again   q close

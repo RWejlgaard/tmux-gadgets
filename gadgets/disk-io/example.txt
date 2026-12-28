@@ -1,0 +1,24 @@
+R 210M W 14M
+
+
+  #[dim] 15m #[default] #[reverse] 1h  #[default] #[dim] 6h  #[default] #[dim] 24h #[default] #[dim] 7d  #[default] #[bold]                           Disk activity#[default]
+
+  #[dim]   221M │
+  #[dim]        │#[default]                              #[fg=colour4]▅▅▁
+  #[dim]        │#[default]                              #[fg=colour4]███
+  #[dim]        │#[default]                             #[fg=colour4]▇███
+  #[dim]    97M │#[default]                             #[fg=colour4]████
+  #[dim]        │#[default]                             #[fg=colour4]████
+  #[dim]        │#[default]                             #[fg=colour4]████
+  #[dim]     0M │#[default]#[fg=colour4]▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁████▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+  #[dim]        └─────────────────────────────────────────────────────────────
+#[dim]           -1h                                                       now
+
+  now #[bold]5M#[default]   avg #[bold]15M#[default]   min #[bold]2M#[default]   max #[bold]186M
+
+  #[dim]   Reads/s   Writes/s
+        184M       2.1M  postgres
+         25M        11M  rsync
+          0B       640K  firefox
+
+  #[dim]←→ or click to change period   q close

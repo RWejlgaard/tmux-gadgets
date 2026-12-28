@@ -1,0 +1,9 @@
+#[fg=yellow]2 hidden#[fg=default]
+
+
+  #[bold]Zoomed pane
+
+  #[reverse] #[fg=colour3]●#[fg=default] nvim                 ~/shop                              #[default]
+   #[fg=colour3]●#[fg=default] cargo                ~/shop
+
+  #[dim]Enter go to it   z zoom out   q close

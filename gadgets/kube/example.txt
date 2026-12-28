@@ -1,0 +1,10 @@
+#[fg=red]prod-eu/payments#[fg=default]
+
+
+  #[bold]Kubernetes
+
+  #[reverse] #[fg=colour1]●#[fg=default] prod-eu                                      payments        #[default]
+     staging-eu                                   default
+     minikube                                     default
+
+  #[dim]Enter use it   q close

@@ -1,0 +1,11 @@
+#[fg=green]2#[fg=default]
+
+
+  #[bold]Virtual machines
+
+  #[reverse] #[fg=colour2]●#[fg=default] debian-test                          running    virsh                  #[default]
+   #[fg=colour2]●#[fg=default] windows-11                           running    virsh
+   #[fg=colour3]●#[fg=default] freebsd                              paused     virsh
+   #[fg=colour8]●#[fg=default] old-server                           off        virsh
+
+  #[dim]Enter console   s start/stop   p pause   r reboot   f force off   q close

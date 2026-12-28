@@ -1,0 +1,12 @@
+#[fg=yellow]38 of 50 GB#[fg=default]
+
+
+  #[bold]Data limit
+
+  #[dim]Used#[default]         38.2 of 50 GB, since 2026-12-09
+  #[dim]Left#[default]         11,800 MB
+  #[dim]A day#[default]        1,072 MB, for about 11 days
+
+  It is counting now.
+
+  #[dim]q close

@@ -1,0 +1,10 @@
+#[fg=yellow]3 windows#[fg=default]
+
+
+  #[bold]Forgotten windows
+
+  #[reverse] #[fg=colour3]●#[fg=default] 11d    work:4           vim              notes                     #[default]
+   #[fg=colour3]●#[fg=default] 6d     work:7           psql             orders
+   #[fg=colour3]●#[fg=default] 4d     home:2           bash             taxes
+
+  #[dim]Enter go to it   x close it   q close

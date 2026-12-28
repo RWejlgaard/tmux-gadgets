@@ -1,0 +1,9 @@
+#[fg=red]Old disk 4TB failing#[fg=default]
+
+
+  #[bold]Disk health
+
+  #[reverse] #[fg=colour2]●#[fg=default] Fast SSD 1TB                     is healthy, 38°C                  #[default]
+   #[fg=colour1]●#[fg=default] Old disk 4TB                     is failing
+
+  #[dim]r check again   q close

@@ -1,0 +1,16 @@
+#[fg=green]3 days since rm -rf#[fg=default]
+
+
+  #[bold]Days since
+
+  #[fg=colour2]┌──────────────────────────────────────────┐
+  #[fg=colour2]│               SAFETY  FIRST              │
+  #[fg=colour2]├──────────────────────────────────────────┤
+
+  #[bold]                      3
+               days since rm -rf
+
+  #[dim]           The record is 41
+  #[fg=colour2]└──────────────────────────────────────────┘
+
+  #[dim]x it happened again   q close

@@ -1,0 +1,10 @@
+#[fg=red]db-1#[fg=default]
+
+
+  #[bold]Hosts
+
+  #[reverse] #[fg=colour2]●#[fg=default] web-1                                12 ms               #[default]
+   #[fg=colour2]●#[fg=default] web-2                                14 ms
+   #[fg=colour1]●#[fg=default] db-1                                 down
+
+  #[dim]Enter ssh   r check again   q close

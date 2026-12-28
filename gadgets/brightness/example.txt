@@ -1,0 +1,10 @@
+100%
+
+
+  #[bold]Brightness
+
+  #[bold]Screen    #[default] ████████████████████████████████████ 100%
+
+  #[dim]Keyboard  #[default] ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0%
+
+  #[dim]←→ change   1-9 0 for 10-100%   ↑↓ select   q close

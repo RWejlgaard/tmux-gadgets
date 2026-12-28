@@ -1,0 +1,10 @@
+MADE: 1,204 lines
+
+
+  #[bold]Tidiness
+
+  #[reverse] #[fg=colour3]●#[fg=default] shop                         +1,420    -180              #[default]
+   #[fg=colour2]●#[fg=default] api                          +12       -48       tidy
+   #[fg=colour2]●#[fg=default] notes                        +4        -4        tidy
+
+  #[dim]q close

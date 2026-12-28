@@ -1,0 +1,15 @@
+Humid, 78% RAM
+
+
+  #[bold]Weather inside
+
+  #[fg=colour250]      .--.
+  #[fg=colour250]   .-(    ).
+  #[fg=colour250]  (___.__)__)
+
+  #[bold]Humid, 78% RAM
+
+  #[dim]Tonight#[default]   Calm, until the backup starts
+  #[dim]Tomorrow#[default]  Builds moving in from the west
+
+  #[dim]q close

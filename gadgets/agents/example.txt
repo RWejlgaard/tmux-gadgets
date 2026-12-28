@@ -1,0 +1,10 @@
+#[fg=yellow]1 waiting 1 busy#[fg=default]
+
+
+  #[bold]Coding agents
+
+  #[reverse] #[fg=colour3]●#[fg=default] waiting  claude         work:3         ~/shop                      #[default]
+   #[fg=colour2]●#[fg=default] busy     codex          work:2         ~/shop
+   #[fg=colour8]●#[fg=default] idle     aider          home:1         ~/dotfiles
+
+  #[dim]Enter go to it   q close

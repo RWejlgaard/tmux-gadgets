@@ -1,0 +1,11 @@
+#[fg=green]oslo#[fg=default]
+
+Exit node
+   web-1             (1)
+ ● oslo              (2)
+ #[dim]  attic  offline#[default]
+   No exit node      (0)
+---
+ Machines            (m)
+ Copy own address    (c)
+ Turn Tailscale off  (o)

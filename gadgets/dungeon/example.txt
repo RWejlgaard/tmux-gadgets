@@ -1,0 +1,23 @@
+#[fg=red]♥♥♥#[fg=default] floor 2
+
+
+  #[fg=colour1]♥♥♥#[fg=default]   floor 2   45 gold   #[dim]deepest 4
+  #[dim]########################################################
+  #[dim]##[default]...........#[dim]##[default].......................#[dim]##[default]..................#[dim]#
+  #[dim]##[default]...........#[dim]##[default]......X..............X.#[dim]##[default]..................#[dim]#
+  #[dim]##[default]...........#[dim]##[default]............X#[fg=colour3]$#[fg=default].........#[dim]##[default]..................#[dim]#
+  #[dim]##[default]...........#[dim]##[default].......................#[dim]##[default]...#[fg=colour6]>#[fg=default]..............#[dim]#
+  #[dim]##[default]...........#[dim]##[default]............#[fg=colour3]$#[fg=default]..........#[dim]##[default]..................#[dim]#
+  #[dim]##[default]...........#[dim]##[default]....#[fg=colour3]$#[fg=default].....................................#[dim]#
+  #[dim]##[default].#[bold]#[fg=colour2]@#[default].........#[dim]##[default].......................#[dim]##[default]..................#[dim]#
+  #[dim]##[default]...................................#[dim]##[default]..........#[fg=colour5]!#[fg=default].......#[dim]#
+  #[dim]##[default]...........#[dim]##[default].......................#[dim]##[default]..................#[dim]#
+  #[dim]##[default]...........#[dim]##[default].......................#[dim]##[default]..................#[dim]#
+  #[dim]##[default]...........#[dim]##[default].......................#[dim]##[default]..................#[dim]#
+  #[dim]##[default]...........#[dim]##[default].......................#[dim]##[default]..................#[dim]#
+  #[dim]##[default]......s....#[dim]##[default].......................#[dim]##[default]..................#[dim]#
+  #[dim]########################################################
+
+  Find the > to go down.
+
+  #[dim]arrows move and fight   n start over   q close

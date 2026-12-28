@@ -1,0 +1,17 @@
+£6.31/s
+
+
+  #[bold]Idle tycoon
+
+  #[bold]£501.03#[default] in the bank, £6.31 a second at 92% idle
+
+  #[reverse] #[fg=colour2]●#[fg=default] Intern                    9      £52.77   +£0.02/s           #[default]
+   #[fg=colour2]●#[fg=default] Coffee machine            4     £174.90   +£0.12/s
+   #[fg=colour8]●#[fg=default] Spare core                3    £1140.66   +£0.70/s
+   #[fg=colour8]●#[fg=default] Server in a cupboard      1    £5750.00   +£4.00/s
+   #[fg=colour8]●#[fg=default] Rack                      0      £40.0K   +£26.00/s
+   #[fg=colour8]●#[fg=default] Data centre               0     £350.0K   +£180.00/s
+   #[fg=colour8]●#[fg=default] Cloud region              0       £3.0M   +£1200.00/s
+   #[fg=colour8]●#[fg=default] Moon base                 0      £25.0M   +£8000.00/s
+
+  #[dim]Enter buy   q close

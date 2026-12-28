@@ -1,0 +1,19 @@
+#[fg=green]\|/ day 12#[fg=default]
+
+
+  #[bold]Plant
+
+  #[fg=colour2]      \|/
+  #[fg=colour2]      \|/
+  #[fg=colour2]      \|/
+      [_____]
+       \___/
+
+  12 days in a row, the last one today
+
+  #[fg=colour8]· · · #[fg=colour2]■ ■ #[fg=colour8]· ·
+  #[fg=colour2]■ ■ ■ ■ ■ ■ ■
+  #[fg=colour2]■ ■ ■ ■ ■ ■ ■
+  #[fg=colour2]■
+
+  #[dim]r check again   q close

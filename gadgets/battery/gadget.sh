@@ -1,5 +1,6 @@
 NAME="Battery"
 LABEL="BAT:"
+CATEGORY="Hardware"
 ABOUT="Charge, and the time until it's empty or full."
 MENU="History, power draw, health and power profile"
 MENU_SIZE=76x22

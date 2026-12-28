@@ -1,5 +1,6 @@
 NAME="Disk"
 LABEL="DSK:"
+CATEGORY="System"
 ABOUT="How full the root filesystem is."
 MENU="History and free space per filesystem"
 MENU_SIZE=76x24

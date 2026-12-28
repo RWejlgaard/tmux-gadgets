@@ -1,0 +1,12 @@
+web-1: #[fg=green]+41 days#[fg=default]
+
+
+  #[bold]Rival
+
+  laptop         #[fg=colour3]████████████████████#[fg=default] 63d
+  web-1          #[fg=colour3]███████#[fg=default] 22d
+
+  You're winning. Whatever you do, don't update
+  the kernel.
+
+  #[dim]q close

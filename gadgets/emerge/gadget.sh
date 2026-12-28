@@ -1,5 +1,6 @@
 NAME="Emerge"
 LABEL="EMERGE:"
+CATEGORY="System"
 ABOUT="Progress of a running emerge on Gentoo. Only shows while something is being merged."
 MENU="Time left and recently finished packages"
 MENU_SIZE=76x24

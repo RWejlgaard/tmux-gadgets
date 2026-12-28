@@ -1,0 +1,16 @@
+#[fg=blue]in 12m#[fg=default]
+
+
+  #[bold]Rain
+
+  now         dry
+  in 11m     #[fg=colour4]███#[fg=default] 0.4 mm/h
+  in 26m     #[fg=colour4]████████#[fg=default] 1.2 mm/h
+  in 41m     #[fg=colour4]██████████████████████#[fg=default] 3.6 mm/h
+  in 56m     #[fg=colour4]███████████████#[fg=default] 2.4 mm/h
+  in 1h 11m  #[fg=colour4]█████#[fg=default] 0.8 mm/h
+  in 1h 26m   dry
+  in 1h 41m   dry
+  in 1h 56m   dry
+
+  #[dim]r check again   q close

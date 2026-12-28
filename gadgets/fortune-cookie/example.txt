@@ -1,0 +1,11 @@
+#[fg=yellow](_) unopened#[fg=default]
+
+
+  #[bold]Fortune cookie
+
+  #[fg=colour180]     ______
+  #[fg=colour180]   /        \
+#[fg=colour180]#[fg=default]  #[fg=colour180]  (    __    )
+  #[fg=colour180]   \__/  \__/
+
+#[fg=colour180]#[fg=default]  #[dim]Enter crack it   q close

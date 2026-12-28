@@ -1,0 +1,16 @@
+Mercury is in /tmp
+
+
+  #[bold]Horoscope
+
+  laptop was born under the sign of #[bold]the Daemon#[default].
+
+  Mercury is in /tmp.
+
+  #[dim]Love#[default]     Someone new will connect on port 22.
+  #[dim]Work#[default]     It works on your machine. Leave it there.
+  #[dim]Health#[default]   Drink water. Keep it off the keyboard.
+
+  #[dim]Lucky port 16024, lucky signal 28
+
+  #[dim]q close

@@ -1,0 +1,9 @@
+MOUSE: #[fg=red]8%#[fg=default]
+
+
+  #[bold]Device batteries
+
+  #[reverse] #[fg=colour1]●#[fg=default] Wireless Mouse                 mouse          8%   #[default]
+   #[fg=colour2]●#[fg=default] Headphones                     headset       74%
+
+  #[dim]q close

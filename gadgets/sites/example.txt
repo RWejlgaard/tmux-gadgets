@@ -1,0 +1,10 @@
+#[fg=red]1 down#[fg=default]
+
+
+  #[bold]Websites
+
+  #[reverse] #[fg=colour2]●#[fg=default] https://shop.example.com                     200     182 ms        #[default]
+   #[fg=colour2]●#[fg=default] https://docs.example.com                     200      94 ms
+   #[fg=colour1]●#[fg=default] https://api.example.com                      502     310 ms
+
+  #[dim]Enter open   r check again   q close

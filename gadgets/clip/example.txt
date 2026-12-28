@@ -1,0 +1,10 @@
+"git rebase --continue"
+
+
+  #[bold]Clipboard
+
+  #[reverse]   42s  ago    34B  "git rebase --continue"                               #[default]
+     5m   ago    20B  (hidden)
+     1h   ago   1.2K  "{ "status": "ok",  "items": [ 1, 2, 3, 4, 5, 6, 7, …"
+
+  #[dim]Enter paste   x remove   q close

@@ -1,0 +1,10 @@
+#[fg=red]9 days ago#[fg=default]
+
+
+  #[bold]Backup
+
+  The last one was #[bold]9d ago#[default].
+
+  #[dim]According to#[default] restic
+
+  #[dim]r check again   q close
