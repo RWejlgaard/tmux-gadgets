@@ -22,7 +22,7 @@ update_jobs() {
     {
         cat "$file" 2>/dev/null
         echo ---
-        tmux list-panes -a -F '#{pane_id}.#{pane_pid} #{pane_current_command} #{&&:#{&&:#{pane_active},#{window_active}},#{session_attached}} #{?#{@gadgets-exit},#{@gadgets-exit},-}'
+        tmux list-panes -a -F '#{pane_id}.#{pane_pid} #{pane_current_command} #{&&:#{&&:#{pane_active},#{window_active}},#{session_attached}} #{?#{@gadgets-exit},#{@gadgets-exit},-}' 2>/dev/null
     } | awk -v now="$(date +%s)" -v after="$(setting after)" -v ignore="$(setting ignore)" '
         BEGIN {
             n = split(ignore, list, " "); for (i = 1; i <= n; i++) ignored[list[i]] = 1
